@@ -1,0 +1,8 @@
+{
+  // Enuona clickable prototype: static files only, served from Cloudflare's edge.
+  // The personal Cloudflare account is named here, so a deploy can't land elsewhere.
+  "name": "enuona",
+  "account_id": "55944c4c30368e3f8622f9aead13c421",
+  "compatibility_date": "2026-07-01",
+  "assets": { "directory": "./public", "not_found_handling": "single-page-application" }
+}

@@ -1,0 +1,169 @@
+{
+  "$description": "Enuona component tokens. Each aliases a semantic or primitive token, or fixes a platform size.",
+  "button": {
+    "primary": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.action.primary}"
+      },
+      "background-hover": {
+        "$type": "color",
+        "$value": "{color.action.primary-hover}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.action.on-primary}"
+      }
+    },
+    "secondary": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.strong}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "height": {
+      "web": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "ios": {
+        "$type": "dimension",
+        "$value": {
+          "value": 50,
+          "unit": "px"
+        }
+      },
+      "android": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "gate": {
+        "$type": "dimension",
+        "$value": {
+          "value": 60,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "field": {
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
+    },
+    "border-error": {
+      "$type": "color",
+      "$value": "{color.status.danger}"
+    },
+    "height": {
+      "web": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "status": {
+    "dot": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "card": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    }
+  },
+  "alarm": {
+    "glyph": {
+      "p1": {
+        "$type": "color",
+        "$value": "{color.alarm.p1}"
+      },
+      "p2": {
+        "$type": "color",
+        "$value": "{color.alarm.p2}"
+      },
+      "p3": {
+        "$type": "color",
+        "$value": "{color.alarm.p3}"
+      },
+      "p4": {
+        "$type": "color",
+        "$value": "{color.alarm.p4}"
+      }
+    },
+    "row": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 76,
+          "unit": "px"
+        }
+      }
+    },
+    "blink": {
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 1000,
+          "unit": "ms"
+        }
+      }
+    }
+  },
+  "target": {
+    "minimum": {
+      "web": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "ios": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "android": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "gate": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

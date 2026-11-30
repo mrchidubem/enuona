@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enuona Design Specification</title>
+<meta name="description" content="Enuona Product Design Specification 2.0: structure, standards, scorecard, rules, foundations, components, patterns and screens for Windows, web, Android tablet, Android, iOS and channels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Inter:wght@400..700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="spec.css">
+<script src="tokens.js"></script>
+<script src="spec.js" defer></script>
+</head>
+<body>
+<header class="docbar">
+  <span data-mark="26"></span><b>Enuona</b><span class="muted hide-s" style="font-size:13px">Product Design Specification</span><span class="ver">v2.0 · board edition</span>
+  <span class="sp"></span>
+  <a class="lk hide-s" href="tokens/primitives.tokens.json"><span data-ic="download" data-s="15"></span>Tokens</a>
+  <a class="lk hide-s" href="enuona-design-specification-2.0.pdf"><span data-ic="doc" data-s="15"></span>PDF</a>
+  <a class="lk hide-s" href="../"><span data-ic="external" data-s="15"></span>Prototype</a>
+  <button class="lk bd" id="theme" aria-pressed="false">Dark</button>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Contents"></nav>
+<main class="doc"><div class="page">
+
+<!-- ================= cover ================= -->
+<section class="cover" id="cover" aria-label="Cover">
+  <div class="band" data-adire="band"></div>
+  <div style="display:flex;align-items:center;gap:10px;margin-top:28px;flex-wrap:wrap"><span class="norm">CONFIDENTIAL · FOR BOARD REVIEW</span><span class="mono muted" style="font-size:12px">ENU-PDS-002</span></div>
+  <h1>Enuona Product Design Specification</h1>
+  <p class="lede">How Enuona looks, behaves and is judged on every device: the control room on Windows, the estate office on the web, the gate on an Android tablet, the patrol on an Android phone, households on iPhone and Android, and visitors on any phone.</p>
+  <table class="ctrl">
+    <tr><th>Document</th><td>ENU-PDS-002 · Product Design Specification</td></tr>
+    <tr><th>Version</th><td>2.0, board edition</td></tr>
+    <tr><th>Status</th><td>For board review</td></tr>
+    <tr><th>Date</th><td>21 November 2026</td></tr>
+    <tr><th>Product owner</th><td>Joseph Okafor</td></tr>
+    <tr><th>Supersedes</th><td>Enuona design system 1.0 (21 November 2026)</td></tr>
+    <tr><th>Normative language</th><td><b>MUST</b> and <b>SHOULD</b> carry the meanings in IETF RFC 2119. Every rule has an ID and a source.</td></tr>
+    <tr><th>Companion files</th><td>Design tokens in the W3C DTCG 2025.10 format · the clickable prototype · this document as a PDF</td></tr>
+  </table>
+</section>
+
+<!-- ================= 0 summary ================= -->
+<section class="sec" id="s0"><header class="sh"><span class="sn">0</span><div><h2>Summary for the board</h2><p>What Enuona is, what you are asked to judge, how far the design has come, and what is still unproven.</p></div></header>
+  <div class="g2">
+    <div class="panel"><h4>What Enuona is</h4><p style="margin:0;font-size:14.5px;color:var(--text-2)">Enuona runs the security, people and money of residential estates in Nigeria. A security company watches many estates from one control room. Each estate office manages households and dues. Guards admit visitors and patrol. Households invite visitors, pay and raise alarms from their phones, or by WhatsApp and USSD when they have no data.</p></div>
+    <div class="panel"><h4>What the board is asked to judge</h4><ol style="margin:0;padding-left:18px;font-size:14.5px;color:var(--text-2)"><li>Is the structure right: seven surfaces, one for each job? <span class="muted">Section 3</span></li><li>Are the rules strict enough and traced to recognised standards? <span class="muted">Sections 1 and 5</span></li><li>Do the screens follow those rules on each platform? <span class="muted">Section 9</span></li><li>Are the open items acceptable for the next phase? <span class="muted">Section 2</span></li></ol></div>
+  </div>
+  <div class="score-top" id="score-top" style="margin-top:16px"></div>
+  <div class="g3" style="margin-top:16px">
+    <div class="panel"><h4>Control-room discipline for homes</h4><p class="lead" style="margin:0">Estate apps are usually built like consumer apps. Enuona's operations are designed like a control room, using the standards of power plants and refineries: grey screens where colour means something is wrong (ISA-101), and alarms with priorities, states and written responses (ISA-18.2, EEMUA 191).</p></div>
+    <div class="panel"><h4>Built for Nigeria, not adapted to it</h4><p class="lead" style="margin:0">It works without data through USSD, SMS and an offline gate. It prices in naira, handles prepaid power and shared generators, and follows the Nigeria Data Protection Act 2023 and GAID 2025 from the first screen.</p></div>
+    <div class="panel"><h4>One identity across seven surfaces</h4><p class="lead" style="margin:0">The doorway mark from ẹnu ọ̀nà, adire indigo and laterite, a site plan of each estate with a 3D view on demand, and one token pipeline that sets every colour, size and font. Each surface still follows its own platform.</p></div>
+  </div>
+  <div class="callout" style="margin-top:16px"><span class="bar" style="background:var(--warn)"></span><div><b>Not yet proven.</b> No usability test has been run with real guards, residents or operators. Every surface in this document is clickable in the prototype: Admin, Command, Gate, Patrol, and the resident app on iPhone and Android, all sharing one live estate. Certification, a penetration test, a data protection impact assessment and an accessibility conformance report need the built product. Section 2 lists all <span data-score="eng"></span> items.</div></div>
+</section>
+
+<!-- ================= 1 criteria ================= -->
+<section class="sec" id="s1"><header class="sh"><span class="sn">1</span><div><h2>How Enuona is evaluated</h2><p>The standards this design is measured against. Each one is applied through numbered rules (section 5) and checked in the scorecard (section 2).</p></div></header>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Standard</th><th>Governs</th><th>How Enuona applies it</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>ANSI/ISA-101.01 high-performance HMI</td><td>Control-room screens</td><td>Grey by default; colour only for an action or an abnormal state; overview first, detail on demand</td><td class="src">COL-01, 9.1</td></tr>
+      <tr><td>ANSI/ISA-18.2 and IEC 62682</td><td>Alarm management lifecycle</td><td>Alarm states, acknowledgement, shelving, response procedures</td><td class="src">8.1, 9.1</td></tr>
+      <tr><td>EEMUA 191</td><td>Alarm system performance</td><td>Priority distribution and alarm-rate targets shown live</td><td class="src">8.1</td></tr>
+      <tr><td>WCAG 2.2 level AA (EN 301 549)</td><td>Accessibility</td><td>Contrast, non-colour cues, target size, keyboard, focus, sign-in</td><td class="src">5, 6.2, 9</td></tr>
+      <tr><td>ISO 9241-110 and ISO 9241-210</td><td>Interaction principles; human-centred design</td><td>Navigation by task; research and usability targets</td><td class="src">3.4, 10</td></tr>
+      <tr><td>Fluent 2 and Windows app design</td><td>Windows desktop apps</td><td>Custom title bar on Mica, NavigationView, Segoe UI Variable ramp, 4 and 8 px radii</td><td class="src">9.1</td></tr>
+      <tr><td>Apple Human Interface Guidelines</td><td>iOS apps</td><td>Tab bar, large titles, grouped lists, 44 pt targets, Dynamic Type</td><td class="src">9.5</td></tr>
+      <tr><td>Material Design 3</td><td>Android apps and adaptive layout</td><td>Navigation bar, top app bar, FAB, 48 dp targets, window size classes</td><td class="src">6.4, 9.6</td></tr>
+      <tr><td>Android Enterprise lock task mode</td><td>Single-purpose devices</td><td>Gate tablets locked to the Gate app</td><td class="src">9.3</td></tr>
+      <tr><td>Design Tokens Format Module 2025.10</td><td>Design token interchange</td><td>Token files and the generated CSS this document uses</td><td class="src">6.1</td></tr>
+      <tr><td>Nigeria Data Protection Act 2023 and GAID 2025</td><td>Personal data</td><td>Minimisation, rights, retention, DPO, 72-hour breach report</td><td class="src">5, 8.5, 9.2</td></tr>
+      <tr><td>Enterprise readiness</td><td>Security reviews by business buyers</td><td>SSO, SCIM, enforced MFA, roles, four-eyes approval, exportable audit</td><td class="src">3.3, 9.2</td></tr>
+      <tr><td>Operator ticket model (Verkada Command)</td><td>Security operations practice</td><td>Claim, release, notes and procedures on every alarm</td><td class="src">9.1</td></tr>
+    </tbody></table></div>
+  <p class="note">ISA-101, ISA-18.2 and EEMUA 191 are paid standards. The figures in this document come from the public summaries listed in Appendix A and must be checked against the full texts before any claim of conformance.</p>
+</section>
+
+<!-- ================= 2 scorecard ================= -->
+<section class="sec" id="s2"><header class="sh"><span class="sn">2</span><div><h2>Readiness scorecard</h2><p><span data-score="n"></span> criteria in ten areas, each scored for design system 1.0 and for this version. 0 is missing, 1 partial, 2 specified (fully designed and documented here), 3 verified (an automated test passes, or it works in the prototype). Readiness is the share of the maximum across the <span data-score="design"></span> criteria that design can meet. The other <span data-score="eng"></span> need the built product or an outside auditor and are listed, not scored.</p></div></header>
+  <div class="panel"><div style="display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-bottom:6px"><span style="display:flex;align-items:center;gap:6px"><i style="width:18px;height:8px;border-radius:4px;background:var(--line-2)"></i>v1.0</span><span style="display:flex;align-items:center;gap:6px"><i style="width:18px;height:4px;border-radius:2px;background:var(--brand)"></i>v2.0</span></div><div id="score-cats"></div></div>
+  <div class="tblwrap" style="margin-top:16px" id="score-table"></div>
+</section>
+
+<!-- ================= 3 architecture ================= -->
+<section class="sec" id="s3"><header class="sh"><span class="sn">3</span><div><h2>Product architecture</h2><p>Who uses Enuona, on what, and with which rights. One surface per job (STR-01), each native to its platform, all on one set of services.</p></div></header>
+  <div class="sub-h" id="s3-1"><span class="sn">3.1</span><h3>Surfaces and the people who use them</h3></div>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Surface</th><th>People</th><th>Device and platform</th><th>Follows</th><th>Delivered by</th><th>Without internet</th><th>Sign-in</th></tr></thead>
+    <tbody>
+      <tr><td>Command</td><td>Control-room operators, supervisors</td><td>Windows 11 desktop, multi-monitor</td><td>Fluent 2, ISA-101, ISA-18.2</td><td>MSIX through the company's device management</td><td>Read-only cache; alarms reach the room by SMS bridge</td><td>Company SSO + MFA; sign in again to export</td></tr>
+      <tr><td>Admin</td><td>Estate managers, finance, the estate board, company admins</td><td>Web, responsive; current Chrome, Edge, Safari, Firefox</td><td>WCAG 2.2 AA, Material window classes</td><td>Browser</td><td>Shows an offline banner; nothing is lost</td><td>SSO or passkey + MFA</td></tr>
+      <tr><td>Gate</td><td>Gate guards</td><td>Android tablet, 10 to 11 inch, kiosk</td><td>Material 3, lock task mode</td><td>Managed Google Play</td><td>Yes: signed passes checked on the tablet; entries sync later</td><td>Guard PIN + device certificate</td></tr>
+      <tr><td>Patrol</td><td>Patrol guards</td><td>Android phone with NFC</td><td>Material 3</td><td>Managed Google Play</td><td>Yes: taps queued; help call by SMS</td><td>Guard PIN + device certificate</td></tr>
+      <tr><td>Resident</td><td>Households</td><td>iPhone (iOS 17+), Android 10+</td><td>Apple HIG, Material 3</td><td>App Store, Google Play</td><td>Passes open offline; alarm falls back to SMS</td><td>Phone number, then passkey or biometrics</td></tr>
+      <tr><td>Visitor pass</td><td>Visitors</td><td>Any phone browser; Apple Wallet, Google Wallet</td><td>WCAG 2.2 AA</td><td>Link by WhatsApp or SMS</td><td>Saved in the wallet</td><td>None; the link is signed</td></tr>
+      <tr><td>Channels</td><td>Residents and guards without data</td><td>WhatsApp, USSD, SMS</td><td>USSD 182 characters per screen</td><td>Short code and a WhatsApp Business number</td><td>USSD and SMS need no internet</td><td>Registered phone number + PIN</td></tr>
+    </tbody></table></div>
+
+  <div class="sub-h" id="s3-2"><span class="sn">3.2</span><h3>System context</h3></div>
+  <p class="sub-p">Every surface talks to one edge gateway. Services own their data and publish events through an outbox, so the audit ledger sees everything.</p>
+  <div class="diagram"><svg viewBox="0 0 1100 480" role="img" aria-label="System context: seven surfaces connect to an edge gateway, which connects to seven services and their external partners">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+    <g font-size="11" font-weight="600" fill="var(--muted)" letter-spacing=".06em"><text x="20" y="14">SURFACES</text><text x="330" y="14">EDGE</text><text x="580" y="14">SERVICES</text><text x="860" y="14">PARTNERS</text></g>
+    <g font-size="13">
+      <rect x="20" y="26" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="34" y="46" fill="var(--text)" font-weight="600">Command</text><text x="34" y="61" fill="var(--muted)" font-size="11.5">Windows desktop</text>
+      <rect x="20" y="80" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="34" y="100" fill="var(--text)" font-weight="600">Admin</text><text x="34" y="115" fill="var(--muted)" font-size="11.5">Web, responsive</text>
+      <rect x="20" y="134" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="34" y="154" fill="var(--text)" font-weight="600">Gate</text><text x="34" y="169" fill="var(--muted)" font-size="11.5">Android tablet, offline</text>
+      <rect x="20" y="188" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="34" y="208" fill="var(--text)" font-weight="600">Patrol</text><text x="34" y="223" fill="var(--muted)" font-size="11.5">Android phone, NFC</text>
+      <rect x="20" y="242" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="34" y="262" fill="var(--text)" font-weight="600">Resident</text><text x="34" y="277" fill="var(--muted)" font-size="11.5">iOS and Android</text>
+      <rect x="20" y="296" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="34" y="316" fill="var(--text)" font-weight="600">Visitor pass</text><text x="34" y="331" fill="var(--muted)" font-size="11.5">Web link and wallet</text>
+      <rect x="20" y="350" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="34" y="370" fill="var(--text)" font-weight="600">Channels</text><text x="34" y="385" fill="var(--muted)" font-size="11.5">WhatsApp, USSD, SMS</text>
+    </g>
+    <g stroke="var(--line-2)" stroke-width="1.2" marker-end="url(#ah)"><path d="M240 48H328"/><path d="M240 102H328"/><path d="M240 156H328"/><path d="M240 210H328"/><path d="M240 264H328"/><path d="M240 318H328"/><path d="M240 372H328"/></g>
+    <rect x="330" y="26" width="180" height="368" rx="10" fill="var(--brand-soft)" stroke="var(--brand)"/>
+    <g font-size="12.5" fill="var(--text-2)"><text x="346" y="54" font-size="13" font-weight="600" fill="var(--text)">Edge API gateway</text><text x="346" y="84">Sign-in and tokens</text><text x="346" y="106">Estate isolation</text><text x="346" y="128">Rate limits</text><text x="346" y="150">Request audit</text><text x="346" y="172">Offline sync</text><text x="346" y="194">One error shape</text></g>
+    <g stroke="var(--line-2)" stroke-width="1.2" marker-end="url(#ah)"><path d="M510 48H578"/><path d="M510 102H578"/><path d="M510 156H578"/><path d="M510 210H578"/><path d="M510 264H578"/><path d="M510 318H578"/><path d="M510 372H578"/></g>
+    <g font-size="13">
+      <rect x="580" y="26" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="594" y="46" fill="var(--text)" font-weight="600">Identity</text><text x="594" y="61" fill="var(--muted)" font-size="11.5">SSO, SCIM, MFA, roles</text>
+      <rect x="580" y="80" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="594" y="100" fill="var(--text)" font-weight="600">Estate</text><text x="594" y="115" fill="var(--muted)" font-size="11.5">Households, staff, approvals</text>
+      <rect x="580" y="134" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="594" y="154" fill="var(--text)" font-weight="600">Access</text><text x="594" y="169" fill="var(--muted)" font-size="11.5">Passes, gates, signed codes</text>
+      <rect x="580" y="188" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="594" y="208" fill="var(--text)" font-weight="600">Safety</text><text x="594" y="223" fill="var(--muted)" font-size="11.5">Alarms, incidents, patrols</text>
+      <rect x="580" y="242" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="594" y="262" fill="var(--text)" font-weight="600">Billing</text><text x="594" y="277" fill="var(--muted)" font-size="11.5">Dues, levies, power, ledger</text>
+      <rect x="580" y="296" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="594" y="316" fill="var(--text)" font-weight="600">Notify</text><text x="594" y="331" fill="var(--muted)" font-size="11.5">Push, SMS, WhatsApp, USSD</text>
+      <rect x="580" y="350" width="220" height="44" rx="8" fill="var(--surface)" stroke="var(--line-2)"/><text x="594" y="370" fill="var(--text)" font-weight="600">Audit ledger</text><text x="594" y="385" fill="var(--muted)" font-size="11.5">Append-only, hash-chained</text>
+    </g>
+    <g stroke="var(--line-2)" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#ah)"><path d="M800 48H858"/><path d="M800 102H858"/><path d="M800 264H858"/><path d="M800 318H858"/><path d="M800 372H858"/></g>
+    <g font-size="12.5" fill="var(--text-2)">
+      <rect x="860" y="30" width="220" height="36" rx="18" fill="none" stroke="var(--line-2)" stroke-dasharray="3 3"/><text x="878" y="53">Customer identity provider</text>
+      <rect x="860" y="84" width="220" height="36" rx="18" fill="none" stroke="var(--line-2)" stroke-dasharray="3 3"/><text x="878" y="107">NIN verification</text>
+      <rect x="860" y="246" width="220" height="36" rx="18" fill="none" stroke="var(--line-2)" stroke-dasharray="3 3"/><text x="878" y="269">Payments, meter vendor</text>
+      <rect x="860" y="300" width="220" height="36" rx="18" fill="none" stroke="var(--line-2)" stroke-dasharray="3 3"/><text x="878" y="323">SMS, USSD, WhatsApp</text>
+      <rect x="860" y="354" width="220" height="36" rx="18" fill="none" stroke="var(--line-2)" stroke-dasharray="3 3"/><text x="878" y="377">Customer SIEM</text>
+    </g>
+    <rect x="330" y="420" width="750" height="44" rx="8" fill="var(--sunk)" stroke="var(--line)"/>
+    <text x="346" y="447" font-size="12.5" fill="var(--text-2)"><tspan font-weight="600" fill="var(--text)">Data</tspan>  PostgreSQL with row-level security per estate · object storage for photos and footage · an event outbox per service · data held in Nigeria</text>
+  </svg></div>
+
+  <div class="sub-h" id="s3-3"><span class="sn">3.3</span><h3>Roles and permissions</h3><span class="norm">NORMATIVE</span></div>
+  <p class="sub-p">Least privilege (SEC-03). Built-in roles are shown; companies copy them into custom roles. "2 people" means a second approver must confirm before the action happens.</p>
+  <div style="display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin:0 0 10px 52px;flex-wrap:wrap"><span><span class="pm full"></span> Allowed</span><span><span class="pm part"></span> Own scope only (own gate, estate or household)</span><span><span class="pm4">2 people</span> Needs a second approver</span><span><span class="pm none"></span> Not allowed</span></div>
+  <div class="tblwrap" id="rbac"></div>
+
+  <div class="sub-h" id="s3-4"><span class="sn">3.4</span><h3>Navigation on each surface</h3></div>
+  <p class="sub-p">Grouped by the job (STR-02). The same words appear on every surface.</p>
+  <div class="g3">
+    <div class="panel"><h4>Command · Windows</h4><dl class="kv"><dt>Monitor</dt><dd>Alarm queue, estate, cameras</dd><dt>Map</dt><dd>All estates, patrol positions</dd><dt>Cameras</dt><dd>Walls and saved views</dd><dt>Patrols</dt><dd>Rounds, checkpoints, guards</dd><dt>Visitors</dt><dd>Who is inside, across estates</dd><dt>Reports</dt><dd>Alarm rate, response times, shifts</dd></dl></div>
+    <div class="panel"><h4>Admin · web</h4><dl class="kv"><dt>Today</dt><dd>Today, live estate, insights</dd><dt>Security</dt><dd>Gate log, passes, incidents, patrols and guards</dd><dt>Residents</dt><dd>Households, domestic staff</dd><dt>Money</dt><dd>Dues and levies, power</dd><dt>Community</dt><dd>Notices and votes</dd><dt>Admin</dt><dd>All estates, privacy centre, audit log, settings</dd></dl></div>
+    <div class="panel"><h4>Gate, Patrol, Resident</h4><dl class="kv"><dt>Gate</dt><dd>Verify by tablet or USSD · Latest at this gate · Offline mode</dd><dt>Patrol</dt><dd>Round · Incidents · Handover</dd><dt>Resident iOS</dt><dd>Home · Visitors · Pay · Estate (tab bar)</dd><dt>Resident Android</dt><dd>The same four (navigation bar)</dd></dl></div>
+  </div>
+</section>
+
+<!-- ================= 4 flows ================= -->
+<section class="sec" id="s4"><header class="sh"><span class="sn">4</span><div><h2>Journeys</h2><p>Every screen exists because a step in one of these journeys needs it. Tags show which surface owns each step.</p></div></header>
+  <div class="flow"><div><h4>A visitor arrives</h4><div class="lead" style="margin:0">Under 30 seconds at the gate</div></div><div class="steps">
+    <div class="stp"><span class="d">1</span><b>Resident creates a pass</b><small>Name, time, car plate</small><span class="tag"><i style="background:var(--ok)"></i>Resident · WhatsApp</span></div>
+    <div class="stp"><span class="d">2</span><b>Visitor gets a link</b><small>Code and QR, no install</small><span class="tag"><i style="background:var(--lat)"></i>SMS · WhatsApp</span></div>
+    <div class="stp"><span class="d">3</span><b>Guard checks it</b><small>Signature, time, face, plate</small><span class="tag"><i style="background:var(--graphite-500)"></i>Gate · USSD</span></div>
+    <div class="stp"><span class="d">4</span><b>Let in and logged</b><small>Once-only passes close</small><span class="tag"><i style="background:var(--graphite-500)"></i>Gate</span></div>
+    <div class="stp"><span class="d">5</span><b>Host is told</b><small>The moment they enter</small><span class="tag"><i style="background:var(--ok)"></i>Resident</span></div></div></div>
+  <div class="flow"><div><h4>An emergency</h4><div class="lead" style="margin:0">Calls until a person answers</div></div><div class="steps">
+    <div class="stp"><span class="d">1</span><b>Hold for 2 seconds</b><small>No accidental alarms</small><span class="tag"><i style="background:var(--ok)"></i>Resident</span></div>
+    <div class="stp"><span class="d">2</span><b>Priority 1 raised</b><small>Sound and blink until seen</small><span class="tag"><i style="background:var(--brand)"></i>Command</span></div>
+    <div class="stp"><span class="d">3</span><b>Acknowledge, claim, follow the steps</b><small>Each step time-stamped</small><span class="tag"><i style="background:var(--brand)"></i>Command</span></div>
+    <div class="stp"><span class="d">4</span><b>Patrol on scene</b><small>Confirmed from the phone</small><span class="tag"><i style="background:var(--p4)"></i>Patrol</span></div>
+    <div class="stp"><span class="d">5</span><b>Resolved and sealed</b><small>Resident's PIN closes it</small><span class="tag"><i style="background:var(--ok)"></i>Resident</span></div></div></div>
+  <div class="flow"><div><h4>Paying</h4><div class="lead" style="margin:0">Dues, levies and power</div></div><div class="steps">
+    <div class="stp"><span class="d">1</span><b>Bill or low units</b><small>A reminder, not a threat</small><span class="tag"><i style="background:var(--ok)"></i>Resident · WhatsApp</span></div>
+    <div class="stp"><span class="d">2</span><b>Pay by card or transfer</b><small>Amount set by the server</small><span class="tag"><i style="background:var(--ok)"></i>Resident</span></div>
+    <div class="stp"><span class="d">3</span><b>Ledger records it</b><small>Two entries that balance</small><span class="tag"><i style="background:var(--neutral-700)"></i>Admin</span></div>
+    <div class="stp"><span class="d">4</span><b>Token to the meter</b><small>Shown and kept</small><span class="tag"><i style="background:var(--ok)"></i>Resident</span></div></div></div>
+  <div class="flow"><div><h4>A family moves in</h4><div class="lead" style="margin:0">Checked once, trusted after</div></div><div class="steps">
+    <div class="stp"><span class="d">1</span><b>Invite from the office</b><small>Phone number only</small><span class="tag"><i style="background:var(--neutral-700)"></i>Admin</span></div>
+    <div class="stp"><span class="d">2</span><b>Identity check</b><small>NIN, stored encrypted</small><span class="tag"><i style="background:var(--ok)"></i>Resident</span></div>
+    <div class="stp"><span class="d">3</span><b>Household and staff</b><small>Each person once</small><span class="tag"><i style="background:var(--ok)"></i>Resident</span></div>
+    <div class="stp"><span class="d">4</span><b>Manager approves</b><small>From the attention list</small><span class="tag"><i style="background:var(--neutral-700)"></i>Admin</span></div></div></div>
+  <div class="flow"><div><h4>A guard's shift</h4><div class="lead" style="margin:0">Nothing falls between shifts</div></div><div class="steps">
+    <div class="stp"><span class="d">1</span><b>Clock in at the gate</b><small>PIN and photo</small><span class="tag"><i style="background:var(--graphite-500)"></i>Gate</span></div>
+    <div class="stp"><span class="d">2</span><b>Rounds</b><small>Tap each checkpoint tag</small><span class="tag"><i style="background:var(--p4)"></i>Patrol</span></div>
+    <div class="stp"><span class="d">3</span><b>Missed tap raises P3</b><small>To the operator</small><span class="tag"><i style="background:var(--brand)"></i>Command</span></div>
+    <div class="stp"><span class="d">4</span><b>Handover note</b><small>Read by the next shift</small><span class="tag"><i style="background:var(--graphite-500)"></i>Gate · Patrol</span></div></div></div>
+  <div class="flow"><div><h4>A data breach is suspected</h4><div class="lead" style="margin:0">72 hours to the regulator</div></div><div class="steps">
+    <div class="stp"><span class="d">1</span><b>Detected and logged</b><small>The clock starts</small><span class="tag"><i style="background:var(--neutral-700)"></i>Admin · Command</span></div>
+    <div class="stp"><span class="d">2</span><b>DPO assesses the risk</b><small>Who, what, how many</small><span class="tag"><i style="background:var(--neutral-700)"></i>Admin</span></div>
+    <div class="stp"><span class="d">3</span><b>Report to the NDPC</b><small>Within 72 hours</small><span class="tag"><i style="background:var(--neutral-700)"></i>Admin</span></div>
+    <div class="stp"><span class="d">4</span><b>People told at once if high risk</b><small>App and SMS</small><span class="tag"><i style="background:var(--ok)"></i>Resident · SMS</span></div>
+    <div class="stp"><span class="d">5</span><b>Closed with lessons</b><small>Sealed in the audit log</small><span class="tag"><i style="background:var(--neutral-700)"></i>Admin</span></div></div></div>
+</section>
+
+<!-- ================= 5 principles and rules ================= -->
+<section class="sec" id="s5"><header class="sh"><span class="sn">5</span><div><h2>Principles and rules</h2><p>Six principles explain the choices. The rules below are normative: a screen that breaks a MUST rule does not ship.</p></div></header>
+  <div class="g3">
+    <div class="panel"><h4>1 · Calm until it matters</h4><p class="lead" style="margin:0">Grey by default. Colour appears only when a person must act, so it is seen at once (ISA-101).</p></div>
+    <div class="panel"><h4>2 · One decision at a time</h4><p class="lead" style="margin:0">Each screen asks for one decision. The gate shows Admit or Refuse and nothing that competes with it.</p></div>
+    <div class="panel"><h4>3 · Every action leaves a trace</h4><p class="lead" style="margin:0">Alarm steps, approvals and exports are sealed in a hash-chained audit log that nobody can edit.</p></div>
+    <div class="panel"><h4>4 · Works without data</h4><p class="lead" style="margin:0">The offline gate, USSD, SMS and WhatsApp are first-class journeys, not fallbacks.</p></div>
+    <div class="panel"><h4>5 · Native on every device</h4><p class="lead" style="margin:0">Each surface follows its platform. The brand lives in tokens, type and illustration, never in custom controls.</p></div>
+    <div class="panel"><h4>6 · Private by default</h4><p class="lead" style="margin:0">People see only what their job needs. A guard never sees a resident's number (NDPA 2023).</p></div>
+  </div>
+  <div class="sub-h" id="s5-1"><span class="sn">5.1</span><h3>Rules</h3><span class="norm">NORMATIVE</span></div>
+  <div class="filters" id="rule-filters" style="margin-left:52px"></div>
+  <div class="tblwrap" id="rules"></div>
+</section>
+
+<!-- ================= 6 foundations ================= -->
+<section class="sec" id="s6"><header class="sh"><span class="sn">6</span><div><h2>Foundations</h2><p>Tokens, colour, type, space, shape, motion, icons, illustration, sound and words. Every value in this section is read from the token files.</p></div></header>
+  <div class="sub-h" id="s6-1"><span class="sn">6.1</span><h3>Token architecture</h3></div>
+  <p class="sub-p">Three tiers. Primitives name raw values. Semantic tokens name a purpose and alias a primitive, once for light and once for dark. Component tokens alias semantic ones. Products use semantic and component tokens only.</p>
+  <div class="g4" style="align-items:stretch">
+    <div class="panel"><div class="muted" style="font-size:12px">Primitive</div><div class="mono" style="font-size:13px;margin-top:6px">color.indigo.700</div><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><i style="width:18px;height:18px;border-radius:5px;background:var(--indigo-700)"></i><span class="mono src">#2B3A67</span></div></div>
+    <div class="panel"><div class="muted" style="font-size:12px">Semantic</div><div class="mono" style="font-size:13px;margin-top:6px">color.action.primary</div><div class="mono src" style="margin-top:8px">light → {color.indigo.700}<br>dark → {color.indigo.300}</div></div>
+    <div class="panel"><div class="muted" style="font-size:12px">Component</div><div class="mono" style="font-size:13px;margin-top:6px">button.primary.background</div><div class="mono src" style="margin-top:8px">→ {color.action.primary}</div></div>
+    <div class="panel"><div class="muted" style="font-size:12px">Outputs</div><div style="font-size:13px;margin-top:6px">CSS variables, generated today</div><div class="src" style="margin-top:8px">Swift, Jetpack Compose and XAML resources from the same files in the build phase</div></div>
+  </div>
+  <div class="callout" style="margin-top:14px"><span class="bar"></span><div>Files: <a href="tokens/primitives.tokens.json">primitives.tokens.json</a> · <a href="tokens/light.tokens.json">light.tokens.json</a> · <a href="tokens/dark.tokens.json">dark.tokens.json</a> · <a href="tokens/components.tokens.json">components.tokens.json</a> · <a href="tokens.css">tokens.css</a>. Format: W3C Design Tokens Community Group, Format Module 2025.10. Each semantic token records its CSS name under <span class="mono">$extensions</span>.</div></div>
+  <div class="tblwrap" style="margin-top:16px" id="tok-sem"></div>
+
+  <div class="sub-h" id="s6-2"><span class="sn">6.2</span><h3>Colour</h3><span class="norm">NORMATIVE</span></div>
+  <p class="sub-p">Indigo comes from adire, the Yoruba indigo-dyed cloth; laterite from the red earth of the roads. Neutral and graphite carry the interface. Each swatch shows its best contrast against white or graphite.</p>
+  <div id="scales"></div>
+  <h4 style="margin-top:8px">Alarm priority</h4><p class="lead">Four levels at most (ALM-01). Colour, shape, number and word together; the glyph blinks only while unacknowledged.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Glyph</th><th>Priority</th><th>Means</th><th>Examples</th><th>Acknowledge within</th><th>Target share of alarms</th></tr></thead><tbody>
+    <tr><td><span data-prio="1" data-s="26"></span></td><td>P1</td><td>Life safety</td><td>Panic alarm, fire, intruder at a house</td><td>15 s</td><td>about 5%</td></tr>
+    <tr><td><span data-prio="2" data-s="26"></span></td><td>P2</td><td>Security breach</td><td>Gate forced, perimeter crossed</td><td>60 s</td><td>about 15%</td></tr>
+    <tr><td><span data-prio="3" data-s="26"></span></td><td>P3</td><td>Procedure</td><td>Missed checkpoint, gate held open</td><td>5 min</td><td rowspan="2" style="vertical-align:middle">about 80%</td></tr>
+    <tr><td><span data-prio="4" data-s="26"></span></td><td>P4</td><td>Equipment</td><td>Tablet offline, camera dark, low power</td><td>This shift</td></tr></tbody></table></div>
+  <p class="note">The 5 / 15 / 80 split follows the distribution commonly cited from EEMUA 191 for three priority levels; Enuona splits the lowest level into P3 and P4.</p>
+  <h4 style="margin-top:24px">Contrast matrix</h4><p class="lead">WCAG 2.2 ratios for every text colour on every background, in both modes. Values under 4.5 are marked ✕ and may only be used for large text or non-text.</p>
+  <div class="tblwrap" id="contrast"></div>
+
+  <div class="sub-h" id="s6-3"><span class="sn">6.3</span><h3>Type</h3><span class="norm">NORMATIVE</span></div>
+  <p class="sub-p">Each platform's own face and ramp (TYP-01). Geist and Geist Mono carry the brand on the web and in this document; codes and money use tabular figures everywhere (TYP-02).</p>
+  <div class="g2" id="type-ramps"></div>
+
+  <div class="sub-h" id="s6-4"><span class="sn">6.4</span><h3>Space, layout and breakpoints</h3></div>
+  <div class="g2">
+    <div class="panel"><h4>Spacing scale</h4><p class="lead">4-point base (LAY-01).</p><div id="space"></div></div>
+    <div class="panel"><h4>Window size classes</h4><p class="lead">From Material 3, applied to every surface (PLT-05).</p><table class="tbl"><thead><tr><th>Class</th><th>Width</th><th>Admin web</th><th>Android</th></tr></thead><tbody>
+      <tr><td>Compact</td><td class="mono">&lt; 600</td><td>List cards, menu</td><td>Navigation bar</td></tr>
+      <tr><td>Medium</td><td class="mono">600–839</td><td>Icon rail, list</td><td>Navigation rail</td></tr>
+      <tr><td>Expanded</td><td class="mono">840–1199</td><td>Sidebar, full tables</td><td>Rail, two panes</td></tr>
+      <tr><td>Large</td><td class="mono">1200–1599</td><td>Sidebar, table and drawer</td><td>Two panes</td></tr>
+      <tr><td>Extra-large</td><td class="mono">≥ 1600</td><td>Content max 1440, map pane</td><td>Three panes</td></tr></tbody></table>
+      <p class="note">Grids: 12 columns on expanded and wider, 8 on medium, 4 on compact. Margins 16, 24 and 32.</p></div>
+  </div>
+
+  <div class="sub-h" id="s6-5"><span class="sn">6.5</span><h3>Shape, elevation and motion</h3></div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Token</th><th>Value</th><th>Used for</th></tr></thead><tbody>
+    <tr><td class="mono">radius.sm · md · lg</td><td class="mono">6 · 10 · 16</td><td>Inputs and buttons · cards · sheets and phone cards. Windows uses Fluent's 4 for controls and 8 for windows and flyouts.</td></tr>
+    <tr><td class="mono">shadow.overlay</td><td class="mono">0 8 24 −8 · 18%</td><td>Menus, dialogs and sheets only. Everything else is flat with hairlines. Windows uses Mica for the window base.</td></tr>
+    <tr><td class="mono">duration.fast</td><td class="mono">120 ms</td><td>Hover, press, switches</td></tr>
+    <tr><td class="mono">duration.base</td><td class="mono">200 ms</td><td>Panels, drawers, tabs</td></tr>
+    <tr><td class="mono">duration.slow</td><td class="mono">320 ms</td><td>Sheets and dialogs</td></tr>
+    <tr><td class="mono">easing.standard</td><td class="mono">cubic-bezier(.2, 0, 0, 1)</td><td>Every transition eases out</td></tr>
+    <tr><td class="mono">Alarm blink</td><td class="mono">1 Hz</td><td>Unacknowledged alarm glyphs only (MOT-01). Off when reduced motion is on (MOT-02).</td></tr></tbody></table></div>
+
+  <div class="sub-h" id="s6-6"><span class="sn">6.6</span><h3>Icons and illustration</h3></div>
+  <p class="sub-p">Icons are drawn for Enuona at 1.75 stroke on a 24 grid with rounded ends. Selected items keep the same icon at 2.25 stroke in the tint colour. On iOS and Android the platform's own symbols may replace them where people expect them.</p>
+  <div class="panel"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;font-size:11px;color:var(--muted);text-align:center">
+    <div style="padding:12px 4px"><span data-ic="gate" data-s="22"></span><div>gate</div></div><div style="padding:12px 4px"><span data-ic="pass" data-s="22"></span><div>pass</div></div><div style="padding:12px 4px"><span data-ic="alarm" data-s="22"></span><div>alarm</div></div><div style="padding:12px 4px"><span data-ic="patrol" data-s="22"></span><div>patrol</div></div><div style="padding:12px 4px"><span data-ic="house" data-s="22"></span><div>house</div></div><div style="padding:12px 4px"><span data-ic="people" data-s="22"></span><div>people</div></div><div style="padding:12px 4px"><span data-ic="power" data-s="22"></span><div>power</div></div><div style="padding:12px 4px"><span data-ic="money" data-s="22"></span><div>money</div></div><div style="padding:12px 4px"><span data-ic="vote" data-s="22"></span><div>vote</div></div><div style="padding:12px 4px"><span data-ic="shield" data-s="22"></span><div>privacy</div></div><div style="padding:12px 4px"><span data-ic="audit" data-s="22"></span><div>audit</div></div><div style="padding:12px 4px"><span data-ic="camera" data-s="22"></span><div>camera</div></div><div style="padding:12px 4px"><span data-ic="nfc" data-s="22"></span><div>checkpoint</div></div><div style="padding:12px 4px"><span data-ic="offline" data-s="22"></span><div>offline</div></div><div style="padding:12px 4px"><span data-ic="key" data-s="22"></span><div>sign-in</div></div><div style="padding:12px 4px"><span data-ic="map" data-s="22"></span><div>map</div></div>
+  </div></div>
+  <div class="g3" style="margin-top:16px">
+    <div class="panel p0"><div style="height:150px;position:relative" data-adire="band"></div><div style="padding:14px 16px"><h4>Adire pattern</h4><p class="lead" style="margin:0">The doorway mark repeated as a resist-dye pattern. Used on the visitor pass, sign-in and the document cover, never behind data.</p></div></div>
+    <div class="panel p0"><div style="padding:10px 12px 0" data-iso="spec"></div><div style="padding:6px 16px 14px"><h4>The estate, as a site plan</h4><p class="lead" style="margin:0">Drawn top-down like an architect's plan: plots with door marks, roads, green belts, a north arrow and a scale. Indigo outlines the selected house, red marks one that needs help. A 3D view is one click away.</p></div></div>
+    <div class="panel p0"><div style="display:flex;gap:10px;padding:16px 16px 4px"><span data-face="Ada Obi" data-s="52"></span><span data-face="Musa Ibrahim" data-s="52"></span><span data-face="Halima Yusuf" data-s="52"></span><span data-face="Tunde Bello" data-s="52"></span></div><div class="cam" style="margin:10px 16px 0"><div data-cam="gate" style="position:absolute;inset:0"></div><div class="ov"><span>Gate A · Cam 1</span><span>LIVE</span></div></div><div style="padding:10px 16px 14px"><h4>People and cameras</h4><p class="lead" style="margin:0">People are drawn, never stock photos, until a real photo exists. Camera tiles stay neutral.</p></div></div>
+  </div>
+
+  <div class="sub-h" id="s6-7"><span class="sn">6.7</span><h3>Sound and haptics</h3><span class="norm">NORMATIVE</span></div>
+  <p class="sub-p">Tones differ by rhythm as well as pitch, and every sound has a visual twin, so nothing depends on hearing alone.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Event</th><th>Sound</th><th>Repeats</th><th>Haptic</th><th>Where</th></tr></thead><tbody>
+    <tr><td>P1 alarm</td><td>Three short pulses</td><td>Every 10 s until acknowledged; never quieter than a set level</td><td>—</td><td>Command, Gate</td></tr>
+    <tr><td>P2 alarm</td><td>Two pulses</td><td>Every 30 s until acknowledged</td><td>—</td><td>Command</td></tr>
+    <tr><td>P3 alarm</td><td>One chime</td><td>Once</td><td>—</td><td>Command</td></tr>
+    <tr><td>P4 alarm</td><td>None</td><td>—</td><td>—</td><td>Command badge only</td></tr>
+    <tr><td>Admit · Refuse</td><td>One rising tone · two low tones</td><td>Once</td><td>—</td><td>Gate</td></tr>
+    <tr><td>Hold for emergency</td><td>None while holding</td><td>—</td><td>Rising during the 2 s hold, strong on send</td><td>Resident</td></tr>
+    <tr><td>Checkpoint tapped</td><td>Short tick</td><td>Once</td><td>Short</td><td>Patrol</td></tr></tbody></table></div>
+
+  <div class="sub-h" id="s6-8"><span class="sn">6.8</span><h3>Words and languages</h3><span class="norm">NORMATIVE</span></div>
+  <div class="g2">
+    <div class="panel"><h4>Voice: calm, plain, specific</h4><table class="tbl"><thead><tr><th>Write</th><th>Not</th></tr></thead><tbody>
+      <tr><td style="font-weight:400">Pass expired at 6:00 pm. Ada can send a new one.</td><td style="color:var(--muted)">ERROR: invalid token</td></tr>
+      <tr><td style="font-weight:400">Patrol arrives in 1 min.</td><td style="color:var(--muted)">Response unit dispatched to location</td></tr>
+      <tr><td style="font-weight:400">₦45,000 is due on 30 Nov.</td><td style="color:var(--muted)">Your account is delinquent</td></tr>
+      <tr><td style="font-weight:400">You don't have access to Dues. Ask Ifeoma Ude.</td><td style="color:var(--muted)">403 Forbidden</td></tr></tbody></table></div>
+    <div class="panel"><h4>Formats, en-NG</h4><dl class="kv"><dt>Money</dt><dd class="mono">₦45,000 · ₦1.31m in summaries</dd><dt>Date</dt><dd class="mono">Thu 19 Nov 2026</dd><dt>Time</dt><dd class="mono">4:08 pm</dd><dt>Timer</dt><dd class="mono">01:06</dd><dt>Phone</dt><dd class="mono">+234 803 123 4567</dd><dt>Plate</dt><dd class="mono">LND 482 KJ</dd><dt>Pass code</dt><dd class="mono">482 913</dd><dt>Meter</dt><dd class="mono">0412 7735 290</dd></dl></div>
+    <div class="panel"><h4>Languages</h4><p class="lead" style="margin:0">Launch in English (Nigeria) and Nigerian Pidgin. Yoruba, Igbo and Hausa follow, each written by native-speaking linguists and tested with users; no unreviewed machine translation ships. Hausa uses Latin script; Ajami is out of scope for version 1.</p></div>
+    <div class="panel"><h4>Pseudo-localisation</h4><p class="lead" style="margin:0 0 8px">Every string is tested 40% longer, with accents, before release (CNT-04).</p><div class="mono" style="font-size:13px;line-height:1.9">⟦Ļéţ ïñ ···⟧<br>⟦Ĥöļḋ ƒöŕ éḿéŕĝéñçý ·······⟧<br>⟦Ƥåţŕöļ åŕŕîṽéš îñ 01:06 ·········⟧</div></div>
+  </div>
+</section>
+
+<!-- ================= 7 components ================= -->
+<section class="sec" id="s7"><header class="sh"><span class="sn">7</span><div><h2>Components</h2><p>Screens are assembled from these, never drawn from scratch. Each has a fixed set of sizes and every state is specified.</p></div></header>
+  <div class="sub-h" id="s7-1"><span class="sn">7.1</span><h3>State matrix</h3></div>
+  <div class="tblwrap" id="comp-buttons"></div>
+  <div class="panel" style="margin-top:16px"><h4>Text field</h4><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px" id="comp-inputs"></div></div>
+  <div class="g2" style="margin-top:16px" id="comp-misc"></div>
+  <div class="sub-h" id="s7-2"><span class="sn">7.2</span><h3>Specifications</h3><span class="norm">NORMATIVE</span></div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Component</th><th>Platforms</th><th>Sizes</th><th>States</th><th>Accessibility</th></tr></thead><tbody>
+    <tr><td>Button</td><td>All</td><td>Web 30 · 36 · 44; Windows 32; iOS 50; Android 40 · 48</td><td>Default, hover, pressed, focus, disabled, loading</td><td>Label is a verb; loading keeps the width and sets aria-busy</td></tr>
+    <tr><td>Text field</td><td>All</td><td>Web 36; Windows 32; iOS cell 44+; Android 56</td><td>Default, focus, filled, error, disabled, read-only</td><td>Visible label; error in words, linked by aria-describedby</td></tr>
+    <tr><td>Checkbox</td><td>Web, Windows</td><td>16 visual inside a 24 target</td><td>Off, on, mixed, disabled</td><td>The whole row label is clickable</td></tr>
+    <tr><td>Switch</td><td>All</td><td>Web 40 × 24; iOS 51 × 31; Android 52 × 32</td><td>Off, on, disabled</td><td>role="switch"; state is announced</td></tr>
+    <tr><td>Segmented control</td><td>All</td><td>2 to 4 options</td><td>Selected, rest, focus</td><td>Radio group with arrow keys</td></tr>
+    <tr><td>Status</td><td>All</td><td>8 px dot and a word</td><td>Success, warning, danger, neutral</td><td>The word is required (COL-03)</td></tr>
+    <tr><td>Alarm row</td><td>Command</td><td>72 to 76 high</td><td>P1–P4 × unacknowledged, acknowledged, claimed, shelved</td><td>Listbox option, read as "Priority 1, life safety, unacknowledged"</td></tr>
+    <tr><td>Priority glyph</td><td>Command, Admin, Gate</td><td>16 · 24 · 30</td><td>Steady, blinking (unacknowledged)</td><td>role="img" with the full name</td></tr>
+    <tr><td>Data table</td><td>Admin</td><td>Rows 52 comfortable, 40 compact</td><td>Sorted, filtered, selected, empty, loading, error</td><td>Sort buttons in headers with aria-sort</td></tr>
+    <tr><td>Toast</td><td>Admin, Command</td><td>One line</td><td>Information, success</td><td>Polite live region; 4 s; never for errors that need action</td></tr>
+    <tr><td>Dialog and sheet</td><td>All</td><td>Web 480 · 640; phones as sheets</td><td>Open, busy</td><td>Focus moves in and returns; Esc closes</td></tr>
+    <tr><td>Navigation</td><td>Per platform</td><td>Sidebar (web), NavigationView (Windows), tab bar (iOS), navigation bar (Android)</td><td>Rest, selected, badge</td><td>aria-current on the selected place</td></tr></tbody></table></div>
+</section>
+
+<!-- ================= 8 patterns ================= -->
+<section class="sec" id="s8"><header class="sh"><span class="sn">8</span><div><h2>Patterns</h2><p>How components combine for jobs that repeat across surfaces.</p></div></header>
+  <div class="sub-h" id="s8-1"><span class="sn">8.1</span><h3>Alarm lifecycle</h3><span class="norm">NORMATIVE</span></div>
+  <p class="sub-p">The ISA-18.2 states, with Enuona's incident steps inside "Acknowledged". The Command queue in 9.1 runs this state machine.</p>
+  <div class="diagram"><svg viewBox="0 0 1060 460" role="img" aria-label="Alarm states: normal, unacknowledged, acknowledged, returned unacknowledged, shelved and resolved, with the transitions between them">
+    <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--text-2)"/></marker></defs>
+    <g fill="none" stroke="var(--text-2)" stroke-width="1.4" marker-end="url(#ah2)"><path d="M95 150C95 104 170 80 258 78"/><path d="M460 78H558"/><path d="M360 106V248"/><path d="M258 280C215 276 196 230 172 196"/><path d="M640 106V248"/><path d="M700 248V108"/><path d="M760 72C820 74 860 110 880 148"/><path d="M950 206C950 400 95 400 95 208"/></g>
+    <g font-size="12" fill="var(--muted)"><text x="104" y="70">Condition occurs</text><text x="509" y="68" text-anchor="middle">Acknowledge</text><text x="370" y="182">Condition clears</text><text x="222" y="228">Acknowledge</text><text x="548" y="182">Shelve, P3–P4</text><text x="710" y="182">Time limit or unshelve</text><text x="782" y="58">Procedure done</text><text x="400" y="384">Sealed in the audit log, back to normal</text></g>
+    <g font-size="14">
+      <rect x="20" y="150" width="150" height="56" rx="10" fill="var(--surface)" stroke="var(--line-2)"/><text x="40" y="174" fill="var(--text)" font-weight="600">Normal</text><text x="40" y="193" fill="var(--muted)" font-size="12">Nothing to do</text>
+      <rect x="260" y="50" width="200" height="56" rx="10" fill="var(--surface)" stroke="var(--text)" stroke-width="2"/><text x="280" y="74" fill="var(--text)" font-weight="600">Unacknowledged</text><text x="280" y="93" fill="var(--muted)" font-size="12">Blinks and sounds</text>
+      <rect x="560" y="50" width="200" height="56" rx="10" fill="var(--surface)" stroke="var(--line-2)"/><text x="580" y="74" fill="var(--text)" font-weight="600">Acknowledged</text><text x="580" y="93" fill="var(--muted)" font-size="12">Claimed, steps under way</text>
+      <rect x="260" y="250" width="226" height="56" rx="10" fill="var(--surface)" stroke="var(--line-2)"/><text x="280" y="274" fill="var(--text)" font-weight="600">Returned, unacknowledged</text><text x="280" y="293" fill="var(--muted)" font-size="12">Cleared before anyone saw it</text>
+      <rect x="560" y="250" width="200" height="56" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-dasharray="5 4"/><text x="580" y="274" fill="var(--text)" font-weight="600">Shelved</text><text x="580" y="293" fill="var(--muted)" font-size="12">Reason given, at most 4 h</text>
+      <rect x="860" y="150" width="180" height="56" rx="10" fill="var(--surface)" stroke="var(--ok)"/><text x="880" y="174" fill="var(--text)" font-weight="600">Resolved</text><text x="880" y="193" fill="var(--muted)" font-size="12">Closed with evidence</text>
+    </g>
+    <g font-size="12" fill="var(--muted)"><rect x="20" y="410" width="250" height="36" rx="8" fill="none" stroke="var(--line-2)" stroke-dasharray="3 3"/><text x="36" y="432">Suppressed by design: planned work</text><rect x="290" y="410" width="250" height="36" rx="8" fill="none" stroke="var(--line-2)" stroke-dasharray="3 3"/><text x="306" y="432">Out of service: device removed</text></g>
+  </svg></div>
+  <div class="g2" style="margin-top:16px">
+    <div class="panel"><h4>Alarm load targets</h4><table class="tbl"><tbody><tr><td>Average per operator</td><td class="mono r">≤ 1 per 10 min</td></tr><tr><td>First 10 min of an upset</td><td class="mono r">≤ 10</td></tr><tr><td>Standing alarms</td><td class="mono r">≤ 5</td></tr><tr><td>Longest shelve</td><td class="mono r">4 h</td></tr></tbody></table><p class="note">Average and upset targets from EEMUA 191 as summarised in Appendix A. Command shows the live rate in its status bar (ALM-04).</p></div>
+    <div class="panel"><h4>Who sees an alarm</h4><table class="tbl"><tbody><tr><td>Command</td><td>Every alarm, all estates in its company</td></tr><tr><td>Gate</td><td>P1 and P2 at its own estate, full screen</td></tr><tr><td>Patrol</td><td>Alarms it is sent to</td></tr><tr><td>Admin</td><td>Open P1 and P2 as a banner on Today</td></tr><tr><td>Resident</td><td>Their own alarm and its progress</td></tr></tbody></table></div>
+  </div>
+
+  <div class="sub-h" id="s8-2"><span class="sn">8.2</span><h3>Data tables</h3><span class="norm">NORMATIVE</span></div>
+  <div class="g2">
+    <div class="panel"><ol style="margin:0;padding-left:18px;font-size:14px;color:var(--text-2);line-height:1.8"><li>Sortable headers are buttons and announce the order (aria-sort).</li><li>Numbers right-aligned in tabular figures; money in naira.</li><li>One visible action per row at most; the rest in a "more" menu.</li><li>Selecting rows shows a bulk bar with the count and the total that matters.</li><li>Filters show as removable chips; saved views have names.</li><li>Density: comfortable rows 52, compact 40.</li></ol></div>
+    <div class="panel"><ol start="7" style="margin:0;padding-left:18px;font-size:14px;color:var(--text-2);line-height:1.8"><li>Columns can be hidden; the first column stays put when the table scrolls sideways.</li><li>Pagination shows the range and the total; 10, 25 or 50 per page.</li><li>Empty, loading and error states fill the table body (8.4).</li><li>On compact windows tables become lists showing the two values that matter.</li><li>Exports respect the role and are audited; some need a second approver.</li></ol></div>
+  </div>
+
+  <div class="sub-h" id="s8-3"><span class="sn">8.3</span><h3>Forms</h3><span class="norm">NORMATIVE</span></div>
+  <div class="panel"><ol style="margin:0;padding-left:18px;font-size:14px;color:var(--text-2);line-height:1.8"><li>Labels sit above fields and are always visible.</li><li>Mark optional fields, not required ones.</li><li>Check when a field is left and on submit; the error says how to fix it.</li><li>Keep what was typed after an error (A11-05).</li><li>Phone numbers accept any spacing; plates accept lower case.</li><li>One column, grouped under headings.</li><li>The main button is named for the outcome: "Create pass", not "Submit".</li><li>Long forms save as you go and can be resumed.</li></ol></div>
+
+  <div class="sub-h" id="s8-4"><span class="sn">8.4</span><h3>System states</h3><span class="norm">NORMATIVE</span></div>
+  <div class="g3">
+    <div class="panel"><div class="muted" style="font-size:12px;margin-bottom:10px">Empty</div><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:12px 0"><span style="color:var(--faint)" data-ic="pass" data-s="40" data-w="1.5"></span><b style="font-size:14px">No visitors expected today</b><span class="lead" style="margin:0">Passes you create show here.</span><button class="b p sm">Invite a visitor</button></div></div>
+    <div class="panel"><div class="muted" style="font-size:12px;margin-bottom:10px">Loading</div><div style="display:flex;flex-direction:column;gap:12px;padding:8px 0"><div style="display:flex;gap:10px;align-items:center"><span class="skel" style="width:28px;height:28px;border-radius:14px"></span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="skel" style="height:10px"></span><span class="skel" style="height:10px;width:60%"></span></span></div><div style="display:flex;gap:10px;align-items:center"><span class="skel" style="width:28px;height:28px;border-radius:14px"></span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="skel" style="height:10px"></span><span class="skel" style="height:10px;width:45%"></span></span></div></div><p class="note">A skeleton after 300 ms; never a full-page spinner.</p></div>
+    <div class="panel"><div class="muted" style="font-size:12px;margin-bottom:10px">Error</div><div class="callout" style="padding:12px"><span class="bar" style="background:var(--bad)"></span><div style="font-size:13.5px"><b>Couldn't load the gate log.</b> Your last copy, from 4:02 pm, is shown.<div><button class="b s sm" style="margin-top:8px">Try again</button></div></div></div></div>
+    <div class="panel"><div class="muted" style="font-size:12px;margin-bottom:10px">Offline</div><div class="callout" style="padding:12px"><span class="bar" style="background:var(--warn)"></span><div style="font-size:13.5px"><b>You're offline.</b> Changes are kept on this device and sent when you're back. 3 waiting.</div></div></div>
+    <div class="panel"><div class="muted" style="font-size:12px;margin-bottom:10px">No access</div><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:12px 0"><span style="color:var(--faint)" data-ic="lock" data-s="40" data-w="1.5"></span><b style="font-size:14px">You don't have access to Dues</b><span class="lead" style="margin:0">Ask Ifeoma Ude, estate manager, to add it to your role.</span><button class="b s sm">Request access</button></div></div>
+    <div class="panel"><div class="muted" style="font-size:12px;margin-bottom:10px">Success</div><span class="toast"><span data-ic="check" data-s="16" data-w="2.25"></span>Pass created. Chinedu has the link.</span><p class="note">Confirms, never asks. Gone in 4 s.</p></div>
+  </div>
+
+  <div class="sub-h" id="s8-5"><span class="sn">8.5</span><h3>Notifications</h3><span class="norm">NORMATIVE</span></div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Level</th><th>Use when</th><th>Interrupts</th><th>Example</th></tr></thead><tbody>
+    <tr><td>1 · Alarm</td><td>A person may be in danger or a breach is happening</td><td>Yes, until acknowledged</td><td>Panic alarm at Iroko Street 7</td></tr>
+    <tr><td>2 · Banner</td><td>Something needs action today</td><td>Stays until resolved</td><td>14 houses have under 5 days of power</td></tr>
+    <tr><td>3 · Inline</td><td>About the thing on screen</td><td>No</td><td>The plate doesn't match the pass</td></tr>
+    <tr><td>4 · Toast</td><td>Confirms what you just did</td><td>No, 4 s</td><td>Chinedu Eze let in</td></tr>
+    <tr><td>5 · Badge</td><td>A count is waiting</td><td>No</td><td>Approvals · 3</td></tr></tbody></table></div>
+  <p class="note">Residents choose push, WhatsApp or SMS for everything except alarms, which use every channel. Critical alerts on iOS need Apple's approval of the entitlement.</p>
+</section>
+
+<!-- ================= 9 screens ================= -->
+<section class="sec" id="s9"><header class="sh"><span class="sn">9</span><div><h2>Screens</h2><p>Each surface on its own platform, built only from the tokens, components and patterns above. "Show target sizes" measures every control.</p></div></header>
+  <div class="tools"><button class="b s sm" id="inspect" aria-pressed="false"><span data-ic="sliders" data-s="15"></span>Show target sizes</button><span class="muted" style="font-size:12.5px">Green meets the platform minimum (A11-01); red would fail.</span></div>
+
+  <div class="sub-h" id="s9-1"><span class="sn">9.1</span><h3>Command · Windows desktop</h3></div>
+  <p class="sub-p">The control room. Night mode by default, with a grey day mode for bright rooms (COL-06). Calm by default (COL-01): the alarm queue on the left, the estate in the middle, the selected alarm with its procedure on the right. It works: click a row or use ↑ and ↓, then A to acknowledge, C to claim, S to shelve. Tick the procedure steps to resolve. <a href="../#/command">Open Command in the prototype</a>, where it is wired to the live estate.</p>
+  <div class="shot"><div class="fit bleed"><div class="fit-in"><div class="desk">
+    <div class="win" id="cmd" data-theme="dark">
+      <div class="win-t"><span data-ic="back" data-s="16" style="color:var(--muted)"></span><span data-mark="20"></span><span class="appn">Enuona Command</span><span class="vsep"></span><button class="b g sm" style="height:32px;border-radius:4px">Sentinel Guards · 6 estates<span data-ic="down" data-s="14"></span></button>
+        <div class="cm-search"><span data-ic="search" data-s="15"></span>Search people, houses, plates and passes<span class="kbd" style="margin-left:auto">Ctrl K</span></div>
+        <span style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-2)"><span data-face="Funmi Bakare" data-s="26"></span>Funmi Bakare · Operator</span><span data-sys="win" class="caps"></span></div>
+      <div class="cm-body">
+        <nav class="cm-rail" aria-label="Command">
+          <a href="#s9-1" class="on" aria-current="page" title="Monitor" aria-label="Monitor"><span data-ic="alarm" data-s="20"></span><span class="bd" id="cm-rail-badge"></span></a><a href="#s9-1" title="Map" aria-label="Map"><span data-ic="map" data-s="20"></span></a><a href="#s9-1" title="Cameras" aria-label="Cameras"><span data-ic="camera" data-s="20"></span></a><a href="#s9-1" title="Patrols" aria-label="Patrols"><span data-ic="patrol" data-s="20"></span></a><a href="#s9-1" title="Visitors" aria-label="Visitors"><span data-ic="people" data-s="20"></span></a><a href="#s9-1" title="Reports" aria-label="Reports"><span data-ic="chart" data-s="20"></span></a>
+          <span style="flex:1"></span><a href="#s9-1" title="Help" aria-label="Help"><span data-ic="info" data-s="20"></span></a><a href="#s9-1" title="Settings" aria-label="Settings"><span data-ic="sliders" data-s="20"></span></a></nav>
+        <section class="cm-col" aria-label="Alarm queue">
+          <div class="cm-h"><b>Alarms</b><span id="cm-counts" style="display:flex;gap:10px;margin-left:auto"></span></div>
+          <div class="cm-tabs" id="cm-tabs" role="tablist" aria-label="Alarm lists"></div>
+          <div class="cm-list" id="cm-list" role="listbox" tabindex="0" aria-label="Alarms by priority"></div>
+          <div class="cm-foot"><span><span class="kbd">↑</span> <span class="kbd">↓</span> move</span><span><span class="kbd">A</span> acknowledge</span><span><span class="kbd">C</span> claim</span><span><span class="kbd">S</span> shelve</span></div></section>
+        <section class="cm-map" aria-label="Estate">
+          <div class="cm-h"><b>Palmgrove</b><span class="muted" style="font-size:12.5px">46 houses · 2 gates</span><span class="seg" style="margin-left:auto;border-radius:6px"><span class="on" style="border-radius:4px">Palmgrove</span><span>Lekki Gardens</span><span>Ikota Villa</span><span>+3</span></span></div>
+          <div style="flex:1;display:flex;align-items:center;padding:4px 16px;min-height:0"><div data-iso="cmd" style="width:100%"></div></div>
+          <div style="display:flex;gap:16px;padding:0 16px 10px;font-size:12px;color:var(--muted);flex-wrap:wrap;align-items:center"><span style="display:flex;gap:6px;align-items:center"><span data-prio="1" data-s="14"></span>Open P1</span><span style="display:flex;gap:6px;align-items:center"><i style="width:10px;height:10px;border-radius:5px;background:var(--text)"></i>Patrol</span><span>Gates A and B online</span><span style="margin-left:auto;display:flex;gap:6px"><button class="b s sm" style="width:30px;padding:0;border-radius:4px" aria-label="Zoom in"><span data-ic="plus" data-s="15"></span></button><button class="b s sm" style="width:30px;padding:0;border-radius:4px" aria-label="Zoom out"><span data-ic="min" data-s="15"></span></button></span></div>
+          <div class="cm-cams"><div class="cam"><div data-cam="gate" style="position:absolute;inset:0"></div><div class="ov"><span>Gate A · Cam 1</span><span>LIVE</span></div></div><div class="cam"><div data-cam="street" style="position:absolute;inset:0"></div><div class="ov"><span>Iroko Street · Cam 6</span><span>LIVE</span></div></div></div></section>
+        <section class="cm-det" id="cm-det" aria-label="Selected alarm"></section>
+      </div>
+      <footer class="cm-status"><span class="dot"><i style="background:var(--ok)"></i>Connected</span><span>6 estates</span><span>11 of 12 gates online</span><span class="vsep"></span><span>Alarm rate, last hour <b>4</b> · target ≤ 6</span><span>Standing 2</span><span>Shelved 2</span><span class="vsep"></span><span>Supervisor Emeka Nwosu</span><span style="margin-left:auto" class="mono" id="cm-clock">4:11:40 pm</span><span class="mono muted">2.0.0</span></footer>
+    </div></div></div></div></div>
+
+  <div class="sub-h" id="s9-2"><span class="sn">9.2</span><h3>Admin · web</h3></div>
+  <p class="sub-p">The estate office. One hierarchy per screen; help in the same place on every screen (A11-04); tables follow 8.2. <a href="../#/overview">Open Admin in the prototype</a>.</p>
+  <div class="shot"><div class="cap"><b>Today</b><span>The estate manager's home</span></div><div class="fit bleed"><div class="fit-in"><div class="browser" style="width:1360px"><div class="bbar"><i></i><i></i><i></i><span class="url"><span data-ic="lock" data-s="12"></span>admin.enuona.com/palmgrove/today</span></div>
+    <div class="web"><aside class="side" id="side-today"></aside><div class="main"><div class="top2"><span class="muted">Palmgrove Estate</span><span class="muted">/</span><b style="font-weight:550">Today</b><span class="srch"><span data-ic="search" data-s="15"></span>Search or jump to<span class="kbd" style="margin-left:auto">Ctrl K</span></span><button class="b g sm" style="width:32px;padding:0" aria-label="Help"><span data-ic="info" data-s="17"></span></button><button class="b g sm" style="width:32px;padding:0" aria-label="Notifications"><span data-ic="bell" data-s="17"></span></button><span data-face="Ifeoma Ude" data-s="28"></span></div>
+      <div class="body">
+        <div class="h"><div><div class="muted" style="font-size:13px">Thursday 19 November</div><h4>Good afternoon, Ifeoma</h4></div><div style="margin-left:auto;display:flex;gap:8px"><button class="b s">Send a notice</button><button class="b p"><span data-ic="plus" data-s="16" data-w="2"></span>New pass</button></div></div>
+        <div class="alarmline"><span data-prio="1" data-s="18"></span><b style="font-weight:600">Panic alarm at Iroko Street 7</b><span class="muted">Yetunde Balogun</span><span class="vsep"></span><span class="mono">03:12</span><span class="vsep"></span><span>Handled by the control room · patrol arrives in <span class="mono">01:06</span></span><button class="b g sm" style="margin-left:auto">Open incident<span data-ic="chev" data-s="14" data-w="2"></span></button></div>
+        <div class="card metrics"><div><span>Visitors inside</span><b class="tnum">15</b><small>2 expected tonight</small></div><div><span>Entries today</span><b class="tnum">29</b><small>1 refused</small></div><div><span>Alarm response</span><b class="tnum">42 s</b><small>Median, last 4</small></div><div><span>Dues collected</span><b class="tnum">63%</b><small>₦1.31m of ₦2.07m</small></div></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px">
+          <div class="card"><div class="card-h">Live estate<span class="seg" style="margin-left:auto;font-weight:400"><span class="on">Live</span><span>Dues</span><span>Power</span><span>Safety</span></span></div><div style="padding:12px 16px 16px" data-iso="admin"></div></div>
+          <div class="card"><div class="card-h">Needs attention <span class="muted" style="font-weight:400">5</span></div>
+            <div class="row-i"><span class="ico-b"><span data-ic="patrol" data-s="15"></span></span><div style="flex:1;min-width:0"><div style="font-weight:550">Baobab Crescent missed its patrol check</div><div style="font-size:12.5px;color:var(--muted)">69 minutes since the last tap</div></div><span data-ic="chev" data-s="16" style="color:var(--faint)"></span></div>
+            <div class="row-i"><span class="ico-b"><span data-ic="people" data-s="15"></span></span><div style="flex:1;min-width:0"><div style="font-weight:550">New tenant: Tobi Afolabi</div><div style="font-size:12.5px;color:var(--muted)">Palm Avenue 12 · ID checked</div></div><button class="b s sm">Approve</button></div>
+            <div class="row-i"><span class="ico-b"><span data-ic="person" data-s="15"></span></span><div style="flex:1;min-width:0"><div style="font-weight:550">Domestic staff: Peter, driver</div><div style="font-size:12.5px;color:var(--muted)">Rose Close 5 · weekdays</div></div><button class="b s sm">Approve</button></div>
+            <div class="row-i"><span class="ico-b"><span data-ic="power" data-s="15"></span></span><div style="flex:1;min-width:0"><div style="font-weight:550">14 houses under 5 days of power</div><div style="font-size:12.5px;color:var(--muted)">Warn them to top up</div></div><span data-ic="chev" data-s="16" style="color:var(--faint)"></span></div>
+            <div class="row-i"><span class="ico-b"><span data-ic="vote" data-s="15"></span></span><div style="flex:1;min-width:0"><div style="font-weight:550">Solar vote: 17 houses to vote</div><div style="font-size:12.5px;color:var(--muted)">Closes Friday, 5 pm</div></div><span data-ic="chev" data-s="16" style="color:var(--faint)"></span></div></div>
+        </div></div></div></div></div></div></div></div>
+
+  <div class="shot"><div class="cap"><b>Residents</b><span>An enterprise table: tabs, filters, saved view, bulk actions, sort, density, columns, export, pagination</span></div><div class="fit bleed"><div class="fit-in"><div class="browser" style="width:1360px"><div class="bbar"><i></i><i></i><i></i><span class="url"><span data-ic="lock" data-s="12"></span>admin.enuona.com/palmgrove/residents</span></div>
+    <div class="web"><aside class="side" id="side-res"></aside><div class="main"><div class="top2"><span class="muted">Residents</span><span class="muted">/</span><b style="font-weight:550">Households</b><span class="srch"><span data-ic="search" data-s="15"></span>Search or jump to<span class="kbd" style="margin-left:auto">Ctrl K</span></span><button class="b g sm" style="width:32px;padding:0" aria-label="Help"><span data-ic="info" data-s="17"></span></button><button class="b g sm" style="width:32px;padding:0" aria-label="Notifications"><span data-ic="bell" data-s="17"></span></button><span data-face="Ifeoma Ude" data-s="28"></span></div>
+      <div class="body">
+        <div class="h"><div><div class="muted" style="font-size:13px">Residents</div><h4>Households</h4></div><div style="margin-left:auto;display:flex;gap:8px"><button class="b s"><span data-ic="upload" data-s="16"></span>Import CSV</button><button class="b p"><span data-ic="userplus" data-s="16"></span>Invite household</button></div></div>
+        <div style="display:flex;gap:22px;border-bottom:1px solid var(--line);font-size:13.5px"><span style="padding:8px 0;border-bottom:2px solid var(--text);font-weight:600">All · 46</span><span style="padding:8px 0;color:var(--muted)">Pending approval · 1</span><span style="padding:8px 0;color:var(--muted)">Owing · 3</span><span style="padding:8px 0;color:var(--muted)">Moved out · 2</span></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="inp" style="width:260px;color:var(--faint)"><span data-ic="search" data-s="15"></span>Search name, house or phone</span><button class="b s sm">Street: all<span data-ic="down" data-s="14"></span></button><button class="b s sm">Status: active<span data-ic="down" data-s="14"></span></button><button class="b s sm">ID check: any<span data-ic="down" data-s="14"></span></button><button class="b g sm"><span data-ic="filter" data-s="15"></span>More filters</button><span class="tag" style="margin-left:4px">View: owing first</span><span style="margin-left:auto;display:flex;gap:6px"><button class="b s sm" aria-label="Density"><span data-ic="density" data-s="15"></span></button><button class="b s sm" aria-label="Columns"><span data-ic="columns" data-s="15"></span></button><button class="b s sm"><span data-ic="download" data-s="15"></span>Export</button></span></div>
+        <div class="bulk"><b>3 selected</b><span style="opacity:.75">₦180,000 owed</span><button class="b sm">Send reminder</button><button class="b sm">Set a payment plan</button><button class="b sm">Export</button><button class="b sm" style="margin-left:auto;border-color:transparent">Clear</button></div>
+        <div class="card" style="overflow:hidden"><div id="res-table"></div><div style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)"><span>1–10 of 46</span><span style="display:flex;align-items:center;gap:6px">Rows per page <button class="b s sm">10<span data-ic="down" data-s="14"></span></button></span><span style="margin-left:auto;display:flex;gap:4px"><button class="b s sm" aria-label="Previous page" disabled><span data-ic="back" data-s="15"></span></button><button class="b s sm" style="background:var(--sunk)" aria-current="page">1</button><button class="b g sm">2</button><button class="b g sm">3</button><button class="b g sm">4</button><button class="b g sm">5</button><button class="b s sm" aria-label="Next page"><span data-ic="chev" data-s="15"></span></button></span></div></div>
+      </div></div></div></div></div></div></div>
+
+  <div class="shot"><div class="cap"><b>Settings · Roles and permissions</b><span>Least privilege, scoped to an estate, four-eyes approval for changes</span></div><div class="fit bleed"><div class="fit-in"><div class="browser" style="width:1360px"><div class="bbar"><i></i><i></i><i></i><span class="url"><span data-ic="lock" data-s="12"></span>admin.enuona.com/sentinel/settings/roles</span></div>
+    <div class="web"><aside class="side" id="side-roles"></aside><div class="main"><div class="top2"><span class="muted">Settings</span><span class="muted">/</span><b style="font-weight:550">Roles and permissions</b><span class="srch"><span data-ic="search" data-s="15"></span>Search or jump to<span class="kbd" style="margin-left:auto">Ctrl K</span></span><button class="b g sm" style="width:32px;padding:0" aria-label="Help"><span data-ic="info" data-s="17"></span></button><button class="b g sm" style="width:32px;padding:0" aria-label="Notifications"><span data-ic="bell" data-s="17"></span></button><span data-face="Ifeoma Ude" data-s="28"></span></div>
+      <div class="body"><div class="h"><div><div class="muted" style="font-size:13px">Settings</div><h4>Roles and permissions</h4></div><div style="margin-left:auto;display:flex;gap:8px"><button class="b s">Compare roles</button><button class="b p"><span data-ic="plus" data-s="16" data-w="2"></span>New role</button></div></div>
+        <div style="display:flex;gap:24px;align-items:flex-start">
+          <nav class="subnav" aria-label="Settings"><a href="#s9-2">General</a><a href="#s9-2" class="on" aria-current="page">Roles and permissions</a><a href="#s9-2">Security and sign-in</a><a href="#s9-2">Integrations</a><a href="#s9-2">Notifications</a><a href="#s9-2">Data and privacy</a><a href="#s9-2">Plan and billing</a></nav>
+          <div style="display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;flex:1">
+            <div class="card" style="padding:6px"><div style="padding:8px 10px;font-size:12px;color:var(--muted)">Built-in roles</div><div style="display:flex;flex-direction:column">
+              <a href="#s9-2" style="display:flex;padding:8px 10px;border-radius:7px;text-decoration:none">Operator<span class="muted" style="margin-left:auto">12</span></a><a href="#s9-2" style="display:flex;padding:8px 10px;border-radius:7px;text-decoration:none">Supervisor<span class="muted" style="margin-left:auto">3</span></a><a href="#s9-2" style="display:flex;padding:8px 10px;border-radius:7px;text-decoration:none">Gate guard<span class="muted" style="margin-left:auto">18</span></a><a href="#s9-2" style="display:flex;padding:8px 10px;border-radius:7px;text-decoration:none">Patrol guard<span class="muted" style="margin-left:auto">10</span></a><a href="#s9-2" aria-current="true" style="display:flex;padding:8px 10px;border-radius:7px;text-decoration:none;background:var(--sunk);font-weight:600">Estate manager<span class="muted" style="margin-left:auto;font-weight:400">2</span></a><a href="#s9-2" style="display:flex;padding:8px 10px;border-radius:7px;text-decoration:none">Finance<span class="muted" style="margin-left:auto">2</span></a><a href="#s9-2" style="display:flex;padding:8px 10px;border-radius:7px;text-decoration:none">Board<span class="muted" style="margin-left:auto">5</span></a><a href="#s9-2" style="display:flex;padding:8px 10px;border-radius:7px;text-decoration:none">Company admin<span class="muted" style="margin-left:auto">2</span></a></div>
+              <div style="padding:12px 10px 6px;font-size:12px;color:var(--muted)">Custom roles</div><a href="#s9-2" style="display:flex;padding:8px 10px;border-radius:7px;text-decoration:none">Night supervisor<span class="muted" style="margin-left:auto">2</span></a></div>
+            <div class="card"><div class="card-h">Estate manager<span class="tag">Built-in</span><span class="muted" style="font-weight:400;margin-left:auto;font-size:12.5px">Scope: Palmgrove Estate · 2 people</span></div><div style="padding:0 16px" id="role-editor"></div><div style="padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center"><span class="dot"><i style="background:var(--warn)"></i>Changes to a role need a second admin to approve (SEC-03)</span><button class="b p sm" style="margin-left:auto">Request approval</button></div></div>
+          </div></div></div></div></div></div></div></div></div>
+
+  <div class="shot"><div class="cap"><b>Settings · Security and sign-in</b><span>SSO, SCIM, enforced MFA, sessions, audit streaming, data protection</span></div><div class="fit bleed"><div class="fit-in"><div class="browser" style="width:1360px"><div class="bbar"><i></i><i></i><i></i><span class="url"><span data-ic="lock" data-s="12"></span>admin.enuona.com/sentinel/settings/security</span></div>
+    <div class="web"><aside class="side" id="side-sec"></aside><div class="main"><div class="top2"><span class="muted">Settings</span><span class="muted">/</span><b style="font-weight:550">Security and sign-in</b><span class="srch"><span data-ic="search" data-s="15"></span>Search or jump to<span class="kbd" style="margin-left:auto">Ctrl K</span></span><button class="b g sm" style="width:32px;padding:0" aria-label="Help"><span data-ic="info" data-s="17"></span></button><button class="b g sm" style="width:32px;padding:0" aria-label="Notifications"><span data-ic="bell" data-s="17"></span></button><span data-face="Ifeoma Ude" data-s="28"></span></div>
+      <div class="body"><div class="h"><div><div class="muted" style="font-size:13px">Settings · Sentinel Guards</div><h4>Security and sign-in</h4></div></div>
+        <div style="display:flex;gap:24px;align-items:flex-start">
+          <nav class="subnav" aria-label="Settings"><a href="#s9-2">General</a><a href="#s9-2">Roles and permissions</a><a href="#s9-2" class="on" aria-current="page">Security and sign-in</a><a href="#s9-2">Integrations</a><a href="#s9-2">Notifications</a><a href="#s9-2">Data and privacy</a><a href="#s9-2">Plan and billing</a></nav>
+          <div style="display:flex;flex-direction:column;gap:12px;flex:1">
+            <div class="setcard"><span class="ico-b" style="width:36px;height:36px"><span data-ic="key" data-s="18"></span></span><div><b>Single sign-on</b><div class="muted" style="font-size:13px">SAML 2.0 with Microsoft Entra ID · sentinelguards.ng verified · 48 staff sign in this way</div></div><span style="display:flex;gap:12px;align-items:center"><span class="dot"><i style="background:var(--ok)"></i>Connected</span><button class="b s sm">Manage</button></span></div>
+            <div class="setcard"><span class="ico-b" style="width:36px;height:36px"><span data-ic="people" data-s="18"></span></span><div><b>User provisioning</b><div class="muted" style="font-size:13px">SCIM 2.0 · last sync 4 min ago · people removed in your directory lose access at once</div></div><span style="display:flex;gap:12px;align-items:center"><span class="dot"><i style="background:var(--ok)"></i>On</span><button class="b s sm">Manage</button></span></div>
+            <div class="setcard"><span class="ico-b" style="width:36px;height:36px"><span data-ic="lock" data-s="18"></span></span><div><b>Multi-factor sign-in</b><div class="muted" style="font-size:13px">Required for every staff role · passkeys and authenticator apps · SMS codes off for admins · no puzzles (A11-03)</div></div><span style="display:flex;gap:12px;align-items:center"><span class="dot"><i style="background:var(--ok)"></i>Enforced</span><button class="b s sm">Edit</button></span></div>
+            <div class="setcard"><span class="ico-b" style="width:36px;height:36px"><span data-ic="clock" data-s="18"></span></span><div><b>Sessions</b><div class="muted" style="font-size:13px">Command locks after 15 min idle and asks again before any export · Admin 30 min · Gate needs the guard's PIN each shift</div></div><button class="b s sm">Edit</button></div>
+            <div class="setcard"><span class="ico-b" style="width:36px;height:36px"><span data-ic="audit" data-s="18"></span></span><div><b>Audit log</b><div class="muted" style="font-size:13px">Append-only and hash-chained · streaming to your SIEM over HTTPS · last event 2 s ago · exports need a second approver</div></div><span style="display:flex;gap:12px;align-items:center"><span class="dot"><i style="background:var(--ok)"></i>Healthy</span><button class="b s sm">Export</button></span></div>
+            <div class="setcard"><span class="ico-b" style="width:36px;height:36px"><span data-ic="shield" data-s="18"></span></span><div><b>Data protection</b><div class="muted" style="font-size:13px">Data Protection Officer: Ifeoma Ude · data held in Nigeria · kept for: gate log 12 months, visitor photos 30 days, camera footage 30 days, audit log 6 years · breach reports prefilled for the NDPC</div></div><button class="b s sm">Edit</button></div>
+          </div></div></div></div></div></div></div></div></div>
+
+  <div class="shot"><div class="cap"><b>Responsive</b><span>The same Households view at the medium (tablet, icon rail) and compact (phone, list) window classes</span></div><div class="fit bleed" data-min=".6"><div class="fit-in"><div class="devices">
+    <div><div class="browser" style="width:768px"><div class="bbar"><i></i><i></i><i></i><span class="url" style="width:300px">admin.enuona.com/…/residents</span></div><div style="display:grid;grid-template-columns:72px minmax(0,1fr);height:760px;background:var(--bg)">
+      <nav style="border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0" aria-label="Admin"><span data-mark="28"></span><span style="height:10px"></span><a href="#s9-2" style="width:56px;height:48px;border-radius:12px;display:grid;place-items:center;color:var(--text-2)" aria-label="Today"><span data-ic="house"></span></a><a href="#s9-2" style="width:56px;height:48px;border-radius:12px;display:grid;place-items:center;color:var(--text-2)" aria-label="Security"><span data-ic="gate"></span></a><a href="#s9-2" style="width:56px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--sunk);color:var(--text)" aria-label="Residents" aria-current="page"><span data-ic="people"></span></a><a href="#s9-2" style="width:56px;height:48px;border-radius:12px;display:grid;place-items:center;color:var(--text-2)" aria-label="Money"><span data-ic="money"></span></a><a href="#s9-2" style="width:56px;height:48px;border-radius:12px;display:grid;place-items:center;color:var(--text-2)" aria-label="Community"><span data-ic="vote"></span></a><a href="#s9-2" style="width:56px;height:48px;border-radius:12px;display:grid;place-items:center;color:var(--text-2)" aria-label="Admin"><span data-ic="sliders"></span></a></nav>
+      <div style="min-width:0"><div style="display:flex;align-items:center;gap:10px;padding:16px 20px"><h4 style="margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em">Households</h4><button class="b p sm" style="margin-left:auto"><span data-ic="userplus" data-s="15"></span>Invite</button></div><div style="display:flex;gap:8px;padding:0 20px 12px"><span class="inp" style="flex:1;color:var(--faint)"><span data-ic="search" data-s="15"></span>Search</span><button class="b s sm"><span data-ic="filter" data-s="15"></span>Filters · 1</button></div><div style="background:var(--surface);border-top:1px solid var(--line)" id="res-medium"></div></div></div></div><div class="dev-cap">Medium, 768 px</div></div>
+    <div><div class="iphone"><div class="ios webframe" style="--ios-bg:var(--bg);--ios-card:var(--surface);--ios-text:var(--text);font-family:var(--f-web);letter-spacing:0;font-size:14px;line-height:20px"><span class="island"></span><div class="sbar"><span>4:12</span><span data-sys="ios"></span></div><div style="display:flex;align-items:center;gap:6px;padding:4px 12px;border-bottom:1px solid var(--line)"><button class="b g" style="width:44px;height:44px;padding:0" aria-label="Menu"><span data-ic="list" data-s="20"></span></button><b style="font-size:16px">Households</b><button class="b g" style="width:44px;height:44px;padding:0;margin-left:auto" aria-label="Search"><span data-ic="search" data-s="20"></span></button></div><div style="display:flex;gap:6px;padding:10px 16px;overflow:hidden"><span class="tag" style="height:32px;padding:0 12px">Owing first</span><span class="tag" style="height:32px;padding:0 12px">Status: active</span><span class="tag" style="height:32px;padding:0 12px">Street</span></div><div style="background:var(--surface)" id="res-compact"></div><div style="padding:12px 16px;margin-top:auto"><button class="b p" style="width:100%;height:48px">Invite household</button></div><div style="height:22px"></div></div></div><div class="dev-cap">Compact, 375 px</div></div>
+  </div></div></div></div>
+
+  <div class="sub-h" id="s9-3"><span class="sn">9.3</span><h3>Gate · Android tablet, kiosk</h3></div>
+  <p class="sub-p">Light in daylight, dark at night, switching by itself at 6:30 am and 6:30 pm; the guard can choose either (COL-06). One decision fills the screen, readable from two metres; targets at least 56 dp (PLT-04). Works with no internet. <a href="../#/terminal">Open the gate in the prototype</a>; try 482 913.</p>
+  <div class="shot"><div class="fit bleed"><div class="fit-in" id="gate-main"></div></div></div>
+  <div class="shot"><div class="cap"><b>The other verdicts</b><span>Refuse, already used, and admitted while offline</span></div><div class="fit bleed" data-min=".7"><div class="fit-in"><div class="states" id="gate-states"></div></div></div></div>
+
+  <div class="sub-h" id="s9-4"><span class="sn">9.4</span><h3>Patrol · Android phone</h3></div>
+  <p class="sub-p">Night rounds with gloves on: dark, big targets, an NFC tag at each checkpoint, help by holding a button. Taps are kept offline and sent later. <a href="../#/patrolapp">Open the patrol app in the prototype</a>.</p>
+  <div class="shot"><div class="fit bleed" data-min=".7"><div class="fit-in"><div class="devices">
+    <div><div class="pixel"><div class="and dk" data-theme="dark"><div class="sbar"><span>10:38</span><span data-sys="and"></span></div>
+      <div class="appbar"><span class="ib" role="button" aria-label="Menu"><span data-ic="list" data-s="24"></span></span><span style="flex:1">Night round</span><span class="chip3" style="font-size:12.5px;height:28px;min-height:28px;padding:0 10px">Round 2 of 4</span></div>
+      <div class="card3" style="display:flex;gap:16px;align-items:center"><svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="5 of 8 checkpoints done"><circle cx="38" cy="38" r="32" fill="none" stroke="var(--and-track)" stroke-width="7"/><circle cx="38" cy="38" r="32" fill="none" stroke="var(--and-ok)" stroke-width="7" stroke-linecap="round" stroke-dasharray="125.7 201.1" transform="rotate(-90 38 38)"/><text x="38" y="44" text-anchor="middle" font-size="18" font-weight="500" fill="var(--and-text)" font-family="Roboto, sans-serif">5/8</text></svg><div><div style="font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--and-sec)">NEXT</div><div style="font-size:18px;line-height:24px;font-weight:500">Baobab Crescent end</div><div style="color:var(--and-sec)">180 m · due in 6 min</div></div></div>
+      <div class="card3" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 16px;border:1.5px dashed var(--and-outline);background:transparent"><span data-ic="nfc" data-s="40" style="color:var(--and-p)"></span><div style="font-size:16px;font-weight:500;text-align:center">Hold the phone to the tag<br>at Baobab Crescent end</div></div>
+      <div style="margin:8px 16px 0;font-size:14px">
+        <div style="display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--and-outline)"><span data-ic="check" data-s="18" data-w="2.25" style="color:var(--and-ok)"></span><span style="flex:1">Gate A</span><span class="mono" style="color:var(--and-sec)">10:04</span></div>
+        <div style="display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--and-outline)"><span data-ic="check" data-s="18" data-w="2.25" style="color:var(--and-ok)"></span><span style="flex:1">Rose Close</span><span class="mono" style="color:var(--and-sec)">10:11</span></div>
+        <div style="display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--and-outline)"><span data-ic="check" data-s="18" data-w="2.25" style="color:var(--and-ok)"></span><span style="flex:1">Palm Avenue · Clubhouse · Water tank</span><span class="mono" style="color:var(--and-sec)">10:31</span></div>
+        <div style="display:flex;align-items:center;gap:12px;min-height:44px"><span style="width:18px;height:18px;border-radius:9px;border:2px solid var(--and-outline);flex:none"></span><span style="flex:1;color:var(--and-sec)">Iroko Street · Gate B</span><span style="color:var(--and-sec)">Later</span></div></div>
+      <div style="margin:12px 16px 0"><button style="width:100%;height:56px;border-radius:28px;border:1.5px solid var(--and-bad);background:transparent;color:var(--and-bad);font:500 16px var(--f-android);display:flex;align-items:center;justify-content:center;gap:10px"><span data-ic="sos" data-s="20"></span>Hold for help</button></div>
+      <div class="nav3 n3"><div class="on"><span class="pill"><span data-ic="patrol" data-s="24" data-w="2.25"></span></span>Round</div><div><span class="pill"><span data-ic="alarm" data-s="24"></span></span>Incidents</div><div><span class="pill"><span data-ic="notice" data-s="24"></span></span>Handover</div></div></div></div><div class="dev-cap">The round</div></div>
+  </div></div></div></div>
+
+  <div class="sub-h" id="s9-5"><span class="sn">9.5</span><h3>Resident · iOS</h3></div>
+  <p class="sub-p">Large titles, grouped lists, a tab bar with four places, 44 pt targets, SF Pro (PLT-02). The emergency button never animates; only a live alarm does (MOT-01). <a href="../#/resident">Open the resident app in the prototype</a> and switch between iPhone and Android.</p>
+  <div class="shot"><div class="fit bleed" data-min=".55"><div class="fit-in"><div class="devices">
+    <div><div class="iphone"><div class="ios"><span class="island"></span><div class="sbar"><span>4:12</span><span data-sys="ios"></span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0"><span style="font-size:15px;color:var(--ios-sec)">Rose Close 14 · Palmgrove</span><span data-face="Ada Obi" data-s="32"></span></div>
+      <div class="lt">Home</div>
+      <div style="margin:12px 16px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px"><button style="background:var(--indigo-700);color:#fff;border:none;text-align:left;font:inherit;border-radius:16px;padding:14px;height:104px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start"><span data-ic="plus" data-s="24" data-w="2.25"></span><b style="font-size:17px;font-weight:600">Invite a visitor</b></button><div style="background:var(--ios-card);border-radius:16px;padding:14px;height:104px;display:flex;flex-direction:column;justify-content:space-between"><span style="font-size:15px;color:var(--ios-sec)">Power</span><div><b style="font-size:22px;letter-spacing:-.02em">18.4</b> <span style="color:var(--ios-sec);font-size:13px">kWh · 2 days</span></div></div></div>
+      <div class="sec">Expected today</div>
+      <div class="grp"><div class="cell" style="padding:8px 16px"><span data-face="Chinedu Eze" data-s="36"></span><div style="flex:1"><div style="font-weight:600">Chinedu Eze</div><div style="font-size:15px;color:var(--ios-sec)">4 to 6 pm · once</div></div><span class="mono" style="font-size:15px">482 913</span></div><div class="cell" style="padding:8px 16px"><span data-face="Kemi Adeyemi" data-s="36"></span><div style="flex:1"><div style="font-weight:600">Kemi Adeyemi</div><div style="font-size:15px;color:var(--ios-sec)">Cleaner · weekdays</div></div><span class="mono" style="font-size:15px">207 455</span></div></div>
+      <div style="margin:16px 16px 0"><button style="width:100%;height:52px;border-radius:12px;border:1px solid var(--ios-bad-line);background:var(--ios-card);color:var(--ios-bad);display:flex;align-items:center;justify-content:center;gap:10px;font:600 17px var(--f-ios)"><span data-ic="sos" data-s="20" data-w="2"></span>Hold for emergency</button></div>
+      <div class="tabbar"><div class="on"><span data-ic="house" data-s="25" data-w="2.25"></span>Home</div><div><span data-ic="pass" data-s="25"></span>Visitors</div><div><span data-ic="money" data-s="25"></span>Pay</div><div><span data-ic="grid4" data-s="25"></span>Estate</div></div></div></div><div class="dev-cap">Home</div></div>
+    <div><div class="iphone"><div class="ios"><span class="island"></span><div class="sbar"><span>4:12</span><span data-sys="ios"></span></div><div class="navbar"><span class="l"><span data-ic="back" data-s="26" data-w="2.25"></span>Visitors</span>New pass</div>
+      <div class="sec" style="padding-top:10px">Who is coming</div><div class="grp"><div class="cell"><span style="color:var(--ios-sec);width:64px">Name</span><span>Chinedu Eze</span></div><div class="cell"><span style="color:var(--ios-sec);width:64px">Car</span><span class="mono">LND 482 KJ</span></div></div>
+      <div class="sec">When</div><div class="grp"><div class="cell"><span style="flex:1">Today</span><span style="color:var(--ios-sec)">4:00 to 6:00 pm</span></div><div class="cell"><span style="flex:1">Entry</span><span style="background:var(--ios-fill);border-radius:9px;padding:2px;display:inline-flex;font-size:13px"><span style="background:var(--ios-seg-on);border-radius:7px;padding:5px 12px;font-weight:600">Once</span><span style="padding:5px 12px">Regular</span><span style="padding:5px 12px">Event</span></span></div></div>
+      <div class="sec">Tell me</div><div class="grp"><div class="cell"><span style="flex:1">When they arrive</span><span style="width:51px;height:31px;border-radius:16px;background:#34C759;position:relative"><span style="position:absolute;right:2px;top:2px;width:27px;height:27px;border-radius:14px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2)"></span></span></div></div>
+      <div style="padding:14px 32px 0;font-size:13px;line-height:18px;color:var(--ios-sec)">The gate sees the visitor's name and your house, never your phone number.</div>
+      <div style="padding:16px;margin-top:auto"><button class="btn-ios tint">Create pass</button></div><div style="height:22px"></div></div></div><div class="dev-cap">Invite a visitor</div></div>
+    <div><div class="iphone"><div class="ios" style="background:var(--indigo-800);color:#fff"><span class="island"></span><div class="sbar"><span>4:12</span><span data-sys="ios"></span></div><div class="navbar"><span class="l" style="color:#fff"><span data-ic="back" data-s="26" data-w="2.25"></span>Done</span>Pass</div>
+      <div class="ios-paper" style="margin:16px 20px 0;border-radius:22px;overflow:hidden"><div style="height:56px;position:relative" data-adire="pass"></div>
+        <div style="padding:16px 20px"><div style="font-size:11px;font-weight:600;letter-spacing:.08em;color:#6C6C70">PALMGROVE ESTATE · GATE PASS</div><div style="font-size:26px;line-height:32px;font-weight:700;letter-spacing:-.02em;margin-top:8px">Chinedu Eze</div><div style="color:#6C6C70;font-size:15px">Guest of Ada Obi · Rose Close 14</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;margin-top:12px;font-size:13px;line-height:18px"><div><div style="color:#6C6C70">When</div><b>Today, 4 to 6 pm</b></div><div><div style="color:#6C6C70">Entry</div><b>Once only</b></div></div></div>
+        <div style="border-top:1.5px dashed #D1D1D6;margin:0 16px"></div>
+        <div style="padding:18px 20px;display:flex;gap:16px;align-items:center"><span data-qr="104"></span><div><div style="color:#6C6C70;font-size:12px">Or type</div><div class="mono" style="font-size:30px;line-height:36px;font-weight:600">482 913</div></div></div></div>
+      <div style="padding:20px;margin-top:auto;display:flex;flex-direction:column;gap:10px"><button class="btn-ios" style="background:#fff;color:var(--indigo-700)">Share on WhatsApp</button><button class="btn-ios" style="background:rgba(255,255,255,.14)">Add to Apple Wallet</button></div><div style="height:22px"></div></div></div><div class="dev-cap">The pass</div></div>
+    <div><div class="iphone"><div class="ios" style="background:var(--ios-card)"><span class="island"></span><div class="sbar" style="background:#7E1A14;color:#fff"><span>4:12</span><span data-sys="ios"></span></div>
+      <div style="background:#7E1A14;color:#fff;padding:10px 20px 20px"><div style="font-size:13px;opacity:.85">Alarm sent 4:08 pm · Rose Close 14</div><div style="font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.02em;margin-top:4px">Help is on the way</div><div style="margin-top:10px;display:flex;align-items:center;gap:10px;font-size:15px"><span class="mono" style="font-size:22px">01:06</span><span style="opacity:.9">until the patrol arrives</span></div></div>
+      <div style="padding:12px 16px 0" data-iso="phone"></div>
+      <div class="sec" style="padding-top:12px">Who has been called</div><div class="grp" style="background:var(--ios-bg)"><div class="cell"><span style="color:var(--ios-ok)" data-ic="check" data-s="18" data-w="2.25"></span><div style="flex:1;padding:6px 0"><div style="font-weight:600">Control room</div><div style="font-size:13px;color:var(--ios-sec)">Funmi has your alarm</div></div></div><div class="cell"><span style="color:var(--ios-ok)" data-ic="check" data-s="18" data-w="2.25"></span><div style="flex:1;padding:6px 0"><div style="font-weight:600">Patrol team</div><div style="font-size:13px;color:var(--ios-sec)">On the way</div></div></div></div>
+      <div style="padding:16px;margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn-ios" style="background:var(--ios-ink);color:var(--ios-card)">Call patrol</button><button class="btn-ios" style="background:var(--ios-fill);color:var(--ios-text)">I'm safe</button></div><div style="height:22px"></div></div></div><div class="dev-cap">An emergency</div></div>
+  </div></div></div></div>
+
+  <div class="sub-h" id="s9-6"><span class="sn">9.6</span><h3>Resident · Android</h3></div>
+  <p class="sub-p">Material 3: top app bar, extended floating action button, navigation bar with pill indicators, 48 dp targets, Roboto (PLT-03).</p>
+  <div class="shot"><div class="fit bleed" data-min=".7"><div class="fit-in"><div class="devices">
+    <div><div class="pixel"><div class="and"><div class="sbar"><span>4:12</span><span data-sys="and"></span></div>
+      <div class="appbar"><span data-mark="30"></span><span style="flex:1">Palmgrove</span><span class="ib" role="button" aria-label="Search"><span data-ic="search" data-s="24"></span></span><span class="ib" role="button" aria-label="Account"><span data-face="Ada Obi" data-s="32"></span></span></div>
+      <div style="padding:0 16px;font-size:28px;line-height:36px">Good afternoon, Ada</div>
+      <div style="display:flex;gap:8px;padding:12px 16px 0"><span class="chip3">Expected · 2</span><span class="chip3">Power · 18.4 kWh</span></div>
+      <div class="card3"><div style="font-size:12px;font-weight:500;color:var(--and-sec);letter-spacing:.04em">VISITOR</div><div style="display:flex;align-items:center;gap:12px;margin-top:8px"><span data-face="Chinedu Eze" data-s="40"></span><div style="flex:1"><div style="font-size:16px;line-height:24px;font-weight:500">Chinedu Eze</div><div style="color:var(--and-sec)">Today, 4 to 6 pm</div></div><span class="mono" style="font-size:15px">482 913</span></div></div>
+      <div class="card3"><div style="font-size:12px;font-weight:500;color:var(--and-sec);letter-spacing:.04em">STAFF</div><div style="display:flex;align-items:center;gap:12px;margin-top:8px"><span data-face="Kemi Adeyemi" data-s="40"></span><div style="flex:1"><div style="font-size:16px;line-height:24px;font-weight:500">Kemi Adeyemi</div><div style="color:var(--and-sec)">In since 8:04 am</div></div></div></div>
+      <div style="margin:12px 16px 0"><button style="width:100%;height:52px;border-radius:26px;border:1px solid var(--and-bad-line);background:transparent;color:var(--and-bad);display:flex;align-items:center;justify-content:center;gap:10px;font:500 15px var(--f-android)"><span data-ic="sos" data-s="20"></span>Hold for emergency</button></div>
+      <button class="fab" style="border:none;font-family:inherit"><span data-ic="plus" data-s="24" data-w="2"></span>New pass</button>
+      <div class="nav3"><div class="on"><span class="pill"><span data-ic="house" data-s="24" data-w="2.25"></span></span>Home</div><div><span class="pill"><span data-ic="pass" data-s="24"></span></span>Visitors</div><div><span class="pill"><span data-ic="money" data-s="24"></span></span>Pay</div><div><span class="pill"><span data-ic="grid4" data-s="24"></span></span>Estate</div></div></div></div><div class="dev-cap">Home</div></div>
+    <div><div class="pixel"><div class="and"><div class="sbar"><span>4:12</span><span data-sys="and"></span></div><div class="appbar"><span class="ib" role="button" aria-label="Back"><span data-ic="arrow" data-s="24"></span></span><span>Pay</span></div>
+      <div class="card3" style="background:var(--and-pc);color:var(--and-onpc)"><div>Service charge, Oct to Dec</div><div style="font-size:36px;line-height:44px;margin-top:6px">₦45,000</div><div>Due 30 November</div><button style="margin-top:14px;height:48px;padding:0 24px;border-radius:24px;border:none;background:var(--and-p);color:var(--and-onp);font:500 14px var(--f-android)">Pay now</button></div>
+      <div class="card3"><div style="display:flex;align-items:center"><div style="flex:1"><div style="color:var(--and-sec)">Power</div><div style="font-size:28px;line-height:36px">18.4 kWh</div></div><span style="font-size:13px;color:var(--and-warn)">About 2 days</span></div><div style="height:6px;border-radius:3px;background:var(--and-track);margin-top:10px"><div style="width:18%;height:100%;border-radius:3px;background:var(--and-warn)"></div></div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px"><span class="chip3">₦5,000</span><span class="chip3" style="background:var(--and-pc);border-color:var(--and-pc);color:var(--and-onpc)">₦10,000</span><span class="chip3">₦20,000</span></div></div>
+      <div style="padding:16px 20px 0;color:var(--and-sec)">The token goes straight to meter 0412 7735 290. You can also text "BUY 10000" on WhatsApp.</div>
+      <div style="padding:16px;margin-top:auto"><button class="btn3">Buy ₦10,000 of units</button></div>
+      <div class="nav3"><div><span class="pill"><span data-ic="house" data-s="24"></span></span>Home</div><div><span class="pill"><span data-ic="pass" data-s="24"></span></span>Visitors</div><div class="on"><span class="pill"><span data-ic="money" data-s="24" data-w="2.25"></span></span>Pay</div><div><span class="pill"><span data-ic="grid4" data-s="24"></span></span>Estate</div></div></div></div><div class="dev-cap">Pay</div></div>
+  </div></div></div></div>
+
+  <div class="sub-h" id="s9-7"><span class="sn">9.7</span><h3>Visitors and channels</h3></div>
+  <p class="sub-p">Visitors install nothing. Residents and guards without data use WhatsApp, USSD or SMS; each USSD screen fits in 182 characters.</p>
+  <div class="shot"><div class="fit bleed" data-min=".6"><div class="fit-in"><div class="devices" style="align-items:flex-end">
+    <div><div class="iphone"><div class="ios" data-theme="light" style="background:#fff"><span class="island"></span><div class="sbar"><span>3:47</span><span data-sys="ios"></span></div>
+      <div style="height:112px;position:relative;margin-top:4px" data-adire="pass"></div>
+      <div style="padding:18px 20px 0"><div style="font-size:13px;color:#6C6C70">You're invited to Palmgrove Estate</div><div style="font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em;margin-top:4px">Chinedu Eze</div><div style="color:#6C6C70;font-size:15px">Guest of Ada Obi · Rose Close 14</div>
+        <div style="display:flex;gap:16px;align-items:center;margin-top:16px"><span data-qr="96"></span><div><div style="font-size:12px;color:#6C6C70">Show at Gate A</div><div class="mono" style="font-size:28px;line-height:34px;font-weight:600">482 913</div><div style="font-size:13px;color:#6C6C70">Today, 4 to 6 pm · once</div></div></div></div>
+      <div style="padding:18px 20px 0;display:flex;flex-direction:column;gap:10px"><button class="btn-ios" style="background:#1C1C1E">Add to Apple Wallet</button><button class="btn-ios" style="background:#F2F2F7;color:#1C1C1E">Directions to Gate A</button></div>
+      <div style="padding:12px 20px 0;font-size:13px;line-height:18px;color:#6C6C70">Works once, today 4 to 6 pm. Your name and photo are kept for 30 days.</div>
+      <div style="margin-top:auto;background:#F2F2F7;border-top:.5px solid #D1D1D6;padding:8px 16px 26px"><div style="height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:#1C1C1E"><span data-ic="lock" data-s="12"></span>pass.enuona.com</div></div></div></div><div class="dev-cap">Visitor pass in the browser</div></div>
+    <div><div class="pixel"><div class="and" style="--and-bg:#EFEAE2;--and-text:#1B1B20"><div class="sbar" style="background:#0B6B53;color:#fff"><span>3:45</span><span data-sys="and"></span></div>
+      <div style="height:60px;background:#0B6B53;color:#fff;display:flex;align-items:center;gap:12px;padding:0 12px"><span data-ic="arrow" data-s="22"></span><span data-mark="36"></span><div><div style="font-weight:500;font-size:16px">Enuona · Palmgrove</div><div style="font-size:12px;opacity:.85">Business account</div></div></div>
+      <div style="flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:20px">
+        <div style="align-self:flex-end;max-width:78%;background:#D9FDD3;border-radius:10px 2px 10px 10px;padding:8px 10px">pass for Chinedu Eze today 4pm<div style="font-size:11px;color:#5E6B73;text-align:right">3:44 pm</div></div>
+        <div style="max-width:84%;background:#fff;border-radius:2px 10px 10px 10px;padding:8px 10px">Done. Pass for <b>Chinedu Eze</b>, today 4 to 6 pm, once.<br>Code <b class="mono">482 913</b><br>Send Chinedu this link: pass.enuona.com/482913<div style="font-size:11px;color:#5E6B73;text-align:right">3:44 pm</div></div>
+        <div style="align-self:flex-end;max-width:78%;background:#D9FDD3;border-radius:10px 2px 10px 10px;padding:8px 10px">power<div style="font-size:11px;color:#5E6B73;text-align:right">3:45 pm</div></div>
+        <div style="max-width:84%;background:#fff;border-radius:2px 10px 10px 10px;padding:8px 10px">Meter 0412 7735 290 has <b>18.4 kWh</b>, about 2 days.<br>Reply <b>BUY 5000</b> to top up.<div style="font-size:11px;color:#5E6B73;text-align:right">3:45 pm</div></div></div>
+      <div style="display:flex;gap:8px;padding:8px 8px 28px"><div style="flex:1;height:48px;border-radius:24px;background:#fff;display:flex;align-items:center;padding:0 16px;color:#5E6B73">Message</div><button style="width:48px;height:48px;border-radius:24px;border:none;background:#0B6B53;color:#fff;display:grid;place-items:center" aria-label="Send"><span data-ic="send" data-s="20"></span></button></div></div></div><div class="dev-cap">WhatsApp, for residents</div></div>
+    <div><div class="feature"><div class="scr">Enuona · Gate A<br>Pass 482913: VALID<br>Chinedu Eze<br>Guest of Rose Close 14<br>Today 4-6pm, once<br>1 Let in<br>2 Refuse</div><div class="pad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span></div></div><div class="dev-cap">USSD *347*482913#, for guards<br>103 of 182 characters</div></div>
+  </div></div></div></div>
+</section>
+
+<!-- ================= 10 quality ================= -->
+<section class="sec" id="s10"><header class="sh"><span class="sn">10</span><div><h2>Quality and governance</h2><p>How a screen is accepted, how success is measured, and how this system changes.</p></div></header>
+  <div class="g2">
+    <div class="panel"><h4>Definition of done for a screen</h4><ol style="margin:0;padding-left:18px;font-size:14px;color:var(--text-2);line-height:1.8"><li>It serves a step in a journey (section 4).</li><li>It uses only tokens and components from this document.</li><li>It meets every MUST rule; exceptions are written and approved.</li><li>It is drawn in light and dark, and in each window class it supports.</li><li>Empty, loading, error, offline and no-access states are drawn.</li><li>Contrast and target sizes pass the automated check.</li><li>Every string uses the glossary's words and passes pseudo-localisation.</li><li>An engineer for that platform has reviewed it.</li></ol></div>
+    <div class="panel"><h4>Usability targets</h4><table class="tbl"><thead><tr><th>Measure</th><th class="r">Target</th><th>Source of truth</th></tr></thead><tbody><tr><td>Visitor with a valid pass let in</td><td class="r mono">≤ 30 s</td><td>Gate log</td></tr><tr><td>P1 alarm acknowledged, median</td><td class="r mono">≤ 15 s</td><td>Audit log</td></tr><tr><td>Patrol on scene for P1, median</td><td class="r mono">≤ 5 min</td><td>Audit log</td></tr><tr><td>Resident invites a visitor unaided</td><td class="r mono">≤ 45 s</td><td>Usability test</td></tr><tr><td>Task success, first try</td><td class="r mono">≥ 90%</td><td>Usability test</td></tr><tr><td>System Usability Scale, each surface</td><td class="r mono">≥ 80</td><td>Questionnaire</td></tr><tr><td>Alarms per operator per hour</td><td class="r mono">≤ 6</td><td>Command</td></tr></tbody></table></div>
+    <div class="panel"><h4>Research plan</h4><p class="lead" style="margin:0">Round 1, before build, moderated on people's own devices in Lagos and Abuja estates: 6 gate guards, 6 residents (including 2 older adults and 1 person with low vision), 3 control-room operators and 2 estate managers. Tasks: admit, refuse, raise and resolve an alarm, pay, approve a household. Round 2, after a private beta, adds the System Usability Scale and screen-reader users on TalkBack and VoiceOver.</p></div>
+    <div class="panel"><h4>Budgets</h4><table class="tbl"><tbody><tr><td>Admin first load</td><td class="mono r">≤ 200 KB JavaScript, compressed</td></tr><tr><td>Admin largest paint on 4G</td><td class="mono r">≤ 2.5 s</td></tr><tr><td>Visitor pass page</td><td class="mono r">≤ 50 KB, usable on 3G</td></tr><tr><td>Resident app download</td><td class="mono r">≤ 30 MB</td></tr><tr><td>Gate app without network</td><td class="mono r">Every check except the camera</td></tr></tbody></table></div>
+    <div class="panel"><h4>Versioning and contribution</h4><p class="lead" style="margin:0">Semantic versions. Tokens and components ship together; a breaking change is a major version with a migration note, and anything deprecated stays for one minor version. Changes go from proposal, to review by a design council (product design, one engineer per platform, accessibility lead), to build, documentation and release.</p></div>
+    <div class="panel"><h4>Change log</h4><table class="tbl"><tbody><tr><td class="mono">2.0</td><td>21 Nov 2026 · Board edition: seven surfaces, standards, scorecard, rules, token files, Command, Patrol, Admin settings, patterns, governance</td></tr><tr><td class="mono">1.0</td><td>21 Nov 2026 · First design system: structure, flows, foundations, screens</td></tr><tr><td class="mono">0.4</td><td>19 Nov 2026 · Clickable prototype: Admin, Gate, Resident</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<!-- ================= appendices ================= -->
+<section class="sec" id="sa"><header class="sh"><span class="sn">A</span><div><h2>Sources</h2><p>Public sources used for this edition. Paid standards must be read in full before claiming conformance.</p></div></header>
+  <div class="tblwrap"><table class="tbl"><tbody>
+    <tr><td>High-performance HMI</td><td><a href="https://blog.isa.org/the-high-performance-hmi">ISA Interchange, The High-Performance HMI</a> · <a href="https://control.com/technical-articles/going-gray/">Control.com, Going Gray</a> · <a href="https://new.abb.com/power-generation/ja/in-control/in-control-01-2016/the-key-to-operator-effectiveness">ABB, The key to operator effectiveness</a></td></tr>
+    <tr><td>Alarm management</td><td><a href="https://d1-live.emerson.com/documents/automation/article-alarm-management-by-numbers-deltav-en-38292.pdf">Emerson, Alarm management by the numbers</a> · <a href="https://library.e.abb.com/public/72f20c70c7b44d889d463db81df5c38d/SCADA%20Alarm%20Management%20White%20Paper.pdf">ABB, SCADA alarm management</a> · <a href="https://www.icheme.org/media/16019/icheme-alarm-management-practical-guide-06_05_2021.pdf">IChemE, Alarm management practical guide</a></td></tr>
+    <tr><td>Accessibility</td><td><a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/">W3C, What's new in WCAG 2.2</a></td></tr>
+    <tr><td>Windows</td><td><a href="https://learn.microsoft.com/windows/apps/design/basics/titlebar-design">Microsoft Learn, Title bar design</a> · <a href="https://learn.microsoft.com/windows/apps/design/style/mica">Mica material</a></td></tr>
+    <tr><td>iOS and Android</td><td><a href="https://developer.apple.com/design/human-interface-guidelines/">Apple Human Interface Guidelines</a> · <a href="https://m3.material.io/">Material Design 3</a> · <a href="https://developer.android.com/work/dpc/dedicated-devices/lock-task-mode">Android lock task mode</a></td></tr>
+    <tr><td>Design tokens</td><td><a href="https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/">W3C DTCG, Design Tokens Format Module 2025.10</a></td></tr>
+    <tr><td>Data protection</td><td><a href="https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf">NDPC, NDP Act General Application and Implementation Directive 2025</a></td></tr>
+    <tr><td>Security operations</td><td><a href="https://www.verkada.com/updates/introducing-operator-view/">Verkada, Introducing Operator View</a></td></tr>
+    <tr><td>Enterprise readiness</td><td><a href="https://workos.com/guide/the-guide-to-becoming-enterprise-ready-for-saas-product-managers">WorkOS, Becoming enterprise ready</a></td></tr>
+    <tr><td>Requirement language</td><td><a href="https://www.rfc-editor.org/rfc/rfc2119">IETF RFC 2119</a> · <a href="https://www.iso.org/standard/75258.html">ISO 9241-110:2020</a></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" id="sb"><header class="sh"><span class="sn">B</span><div><h2>Glossary</h2><p>One word for each thing (CNT-02).</p></div></header>
+  <div class="tblwrap"><table class="tbl"><tbody>
+    <tr><td>Pass</td><td>Permission for one visitor or staff member to enter, with a code and QR. Never "token" or "invite code".</td></tr>
+    <tr><td>Let in · Refuse</td><td>The gate's two decisions. Never "grant" or "deny access".</td></tr>
+    <tr><td>Household</td><td>The people registered at one house, led by a primary resident.</td></tr>
+    <tr><td>Alarm</td><td>A condition that needs a person: P1 to P4.</td></tr>
+    <tr><td>Incident</td><td>The record of everything done about an alarm, sealed when resolved.</td></tr>
+    <tr><td>Acknowledge</td><td>Saying "I have seen this alarm". Stops the blink and the sound.</td></tr>
+    <tr><td>Claim</td><td>Taking ownership of an alarm so nobody duplicates the work.</td></tr>
+    <tr><td>Shelve</td><td>Hiding a P3 or P4 alarm for a stated reason and time; it returns by itself.</td></tr>
+    <tr><td>Response procedure</td><td>The numbered steps for one alarm type, shown beside it.</td></tr>
+    <tr><td>Round · Checkpoint</td><td>A patrol's planned walk, and the tagged points on it.</td></tr>
+    <tr><td>Four-eyes approval</td><td>A second authorised person confirms before the action happens.</td></tr>
+    <tr><td>Lock task mode</td><td>Android's kiosk mode, which keeps a tablet in one app.</td></tr>
+    <tr><td>Power token</td><td>The number that loads prepaid units onto a meter. The only use of "token" in the product.</td></tr>
+    <tr><td>Design token</td><td>A named design value, such as color.action.primary. Used by designers and engineers only.</td></tr>
+  </tbody></table></div>
+  <p class="note" style="margin-top:24px">Enuona Product Design Specification 2.0 · 21 November 2026 · All people, estates and figures are sample data.</p>
+</section>
+
+</div></main></div>
+</body>
+</html>

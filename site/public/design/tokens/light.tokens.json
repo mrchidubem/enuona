@@ -1,0 +1,237 @@
+{
+  "$description": "Enuona semantic colours, light mode. Each aliases a primitive.",
+  "color": {
+    "bg": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$description": "Page and app background",
+        "$extensions": {
+          "ng.enuona.css": "--bg"
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Cards, panels, table bodies",
+        "$extensions": {
+          "ng.enuona.css": "--surface"
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.neutral.25}",
+        "$description": "Hover rows, raised panels",
+        "$extensions": {
+          "ng.enuona.css": "--raised"
+        }
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Inputs wells, selected nav, segmented tracks",
+        "$extensions": {
+          "ng.enuona.css": "--sunk"
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Hairlines between regions",
+        "$extensions": {
+          "ng.enuona.css": "--line"
+        }
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.neutral.300}",
+        "$description": "Control borders",
+        "$extensions": {
+          "ng.enuona.css": "--line-2"
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$description": "Body and titles",
+        "$extensions": {
+          "ng.enuona.css": "--text"
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$description": "Supporting text",
+        "$extensions": {
+          "ng.enuona.css": "--text-2"
+        }
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{color.neutral.600}",
+        "$description": "Labels, captions, metadata",
+        "$extensions": {
+          "ng.enuona.css": "--muted"
+        }
+      },
+      "quaternary": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Group labels, placeholders",
+        "$extensions": {
+          "ng.enuona.css": "--faint"
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.indigo.700}",
+        "$description": "Primary buttons, links, selection",
+        "$extensions": {
+          "ng.enuona.css": "--brand"
+        }
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{color.indigo.800}",
+        "$description": "Primary hover and pressed",
+        "$extensions": {
+          "ng.enuona.css": "--brand-hover"
+        }
+      },
+      "primary-soft": {
+        "$type": "color",
+        "$value": "{color.indigo.50}",
+        "$description": "Selected backgrounds",
+        "$extensions": {
+          "ng.enuona.css": "--brand-soft"
+        }
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Text and icons on primary",
+        "$extensions": {
+          "ng.enuona.css": "--on-brand"
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.indigo.500}",
+        "$description": "Keyboard focus outline, 2 px",
+        "$extensions": {
+          "ng.enuona.css": "--focus"
+        }
+      }
+    },
+    "status": {
+      "success": {
+        "$type": "color",
+        "$value": "{color.green.600}",
+        "$description": "Entered, paid, online, done",
+        "$extensions": {
+          "ng.enuona.css": "--ok"
+        }
+      },
+      "success-soft": {
+        "$type": "color",
+        "$value": "{color.green.100}",
+        "$description": "Success backgrounds",
+        "$extensions": {
+          "ng.enuona.css": "--ok-soft"
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.amber.700}",
+        "$description": "Expiring, late, low power",
+        "$extensions": {
+          "ng.enuona.css": "--warn"
+        }
+      },
+      "warning-soft": {
+        "$type": "color",
+        "$value": "{color.amber.100}",
+        "$description": "Warning backgrounds",
+        "$extensions": {
+          "ng.enuona.css": "--warn-soft"
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Alarm, refused, owing",
+        "$extensions": {
+          "ng.enuona.css": "--bad"
+        }
+      },
+      "danger-soft": {
+        "$type": "color",
+        "$value": "{color.red.100}",
+        "$description": "Danger backgrounds",
+        "$extensions": {
+          "ng.enuona.css": "--bad-soft"
+        }
+      }
+    },
+    "accent": {
+      "brand": {
+        "$type": "color",
+        "$value": "{color.laterite.500}",
+        "$description": "Brand mark and illustration only",
+        "$extensions": {
+          "ng.enuona.css": "--lat"
+        }
+      },
+      "brand-soft": {
+        "$type": "color",
+        "$value": "{color.laterite.100}",
+        "$description": "Illustration fills",
+        "$extensions": {
+          "ng.enuona.css": "--lat-soft"
+        }
+      }
+    },
+    "alarm": {
+      "p1": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Priority 1, life safety",
+        "$extensions": {
+          "ng.enuona.css": "--p1"
+        }
+      },
+      "p2": {
+        "$type": "color",
+        "$value": "{color.orange.700}",
+        "$description": "Priority 2, security breach",
+        "$extensions": {
+          "ng.enuona.css": "--p2"
+        }
+      },
+      "p3": {
+        "$type": "color",
+        "$value": "{color.amber.700}",
+        "$description": "Priority 3, procedure",
+        "$extensions": {
+          "ng.enuona.css": "--p3"
+        }
+      },
+      "p4": {
+        "$type": "color",
+        "$value": "{color.teal.700}",
+        "$description": "Priority 4, equipment",
+        "$extensions": {
+          "ng.enuona.css": "--p4"
+        }
+      }
+    }
+  }
+}
